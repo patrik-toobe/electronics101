@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronics 101 — Workshop Diagrams</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #242424;
+    --border: #2e2e2e;
+    --accent: #f5a623;
+    --accent2: #e8f542;
+    --blue: #42c8f5;
+    --red: #f54242;
+    --green: #42f57e;
+    --text: #e8e8e8;
+    --muted: #888;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+
+  header p {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+  }
+
+  nav button {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  nav button:hover, nav button.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  .section {
+    display: none;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .section-sub {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    color: var(--accent2);
+  }
+
+  /* ── WATER PIPE ANALOGY ── */
+  .pipe-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 0.5rem 0;
+  }
+
+  .pipe-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .pipe-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    width: 90px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .pipe-visual {
+    flex: 1;
+    position: relative;
+    height: 36px;
+    display: flex;
+    align-items: center;
+  }
+
+  .pipe-tube {
+    width: 100%;
+    height: 18px;
+    border-radius: 9px;
+    border: 2px solid;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pipe-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    border-radius: inherit;
+    opacity: 0.35;
+  }
+
+  .pipe-flow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    animation: flowRight 1.2s linear infinite;
+  }
+
+  @keyframes flowRight {
+    from { left: 0%; opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    to { left: 92%; opacity: 0; }
+  }
+
+  .pipe-info {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    width: 130px;
+    flex-shrink: 0;
+  }
+
+  .pipe-info strong {
+    display: block;
+    font-size: 0.85rem;
+  }
+
+  /* ── OHM'S LAW TRIANGLE ── */
+  .ohm-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ohm-triangle {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+  }
+
+  .ohm-triangle svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ohm-cells {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .formula-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .formula-row:hover { border-color: var(--accent); }
+
+  .formula-badge {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .formula-text {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ── INTERACTIVE OHM'S CALCULATOR ── */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .calc-field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.08em;
+  }
+
+  .calc-field input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .calc-field input:focus { border-color: var(--accent); }
+  .calc-field input.result { color: var(--accent); border-color: var(--accent); }
+
+  .calc-hint {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ── SERIES vs PARALLEL ── */
+  .circuit-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .circuit-tab {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .circuit-tab.active {
+    background: var(--blue);
+    color: #000;
+    border-color: var(--blue);
+  }
+
+  .circuit-view { display: none; }
+  .circuit-view.active { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+
+  .circuit-svg-wrap { flex: 1; min-width: 260px; }
+  .circuit-svg-wrap svg { width: 100%; max-width: 340px; }
+
+  .circuit-facts {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .fact {
+    padding: 0.6rem 0.8rem;
+    background: var(--surface2);
+    border-left: 3px solid;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  /* ── COMPONENTS ── */
+  .components-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .comp-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .comp-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .comp-symbol {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .comp-symbol svg { max-height: 50px; }
+
+  .comp-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .comp-desc {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .comp-detail {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .comp-detail.open { display: flex; }
+
+  .comp-detail-inner {
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    padding: 2rem;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+  }
+
+  .comp-detail-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--accent); }
+  .comp-detail-inner p { font-family: var(--mono); font-size: 0.82rem; line-height: 1.6; color: var(--muted); }
+  .comp-detail-inner .close-btn {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); font-family: var(--mono);
+    font-size: 0.75rem; padding: 0.25rem 0.5rem;
+    cursor: pointer;
+  }
+  .comp-detail-inner .close-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .comp-uses {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .comp-uses span {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+    display: inline-block;
+    color: var(--accent2);
+  }
+
+  /* ── POWER SECTION ── */
+  .power-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .usb-port-anim {
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .power-bar-wrap {
+    margin-top: 1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .power-bar-track {
+    width: 220px;
+    height: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    margin-top: 0.3rem;
+    overflow: hidden;
+  }
+
+  .power-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.6s ease;
+  }
+
+  .power-scenarios {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .scenario-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .scenario-btn:hover, .scenario-btn.active { border-color: var(--accent); }
+  .scenario-btn .watts { color: var(--accent); font-weight: 700; }
+  .scenario-btn.over { border-color: var(--red); }
+  .scenario-btn.over .watts { color: var(--red); }
+  .over-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--red);
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--red);
+    margin-top: 0.5rem;
+    display: none;
+  }
+  .over-label.show { display: block; }
+
+  /* ── SCHEMATICS ── */
+  .schematic-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .schematic-svg { flex: 1; min-width: 240px; }
+  .schematic-legend {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+
+  .legend-swatch {
+    width: 28px;
+    height: 2px;
+    flex-shrink: 0;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 4rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--border);
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Electronics 101</h1>
+  <p>WORKSHOP REFERENCE DIAGRAMS // BLOCK 1 — FUNDAMENTALS</p>
+</header>
+
+<nav id="nav">
+  <button class="active" onclick="show('analogy')">💧 Water Analogy</button>
+  <button onclick="show('ohm')">⚡ Ohm's Law</button>
+  <button onclick="show('power')">🔋 Power</button>
+  <button onclick="show('series')">🔗 Series vs Parallel</button>
+  <button onclick="show('components')">🧩 Components</button>
+  <button onclick="show('schematics')">📐 Schematics</button>
+  <button onclick="show('lm386')">🔊 LM386 Amplifier</button>
+  <button onclick="show('breadboard')">🧪 Breadboard Circuits</button>
+</nav>
+
+<!-- ────────────────── WATER ANALOGY ────────────────── -->
+<section id="s-analogy" class="section active">
+  <div class="section-title">The Water Pipe Analogy</div>
+  <div class="section-sub">// USE THIS TO EXPLAIN VOLTAGE, CURRENT & RESISTANCE</div>
+
+  <div class="card">
+    <h3>Visualising the Three Fundamentals</h3>
+    <div class="pipe-diagram">
+
+      <div class="pipe-row">
+        <div class="pipe-label" style="color:var(--accent)">VOLTAGE (V)</div>
+        <div class="pipe-visual">
+          <div class="pipe-tube" style="border-color:var(--accent); height:24px; border-radius:12px;">
+            <div class="pipe-fill" style="background:var(--accent); width:100%;"></div>
+            <div class="pipe-flow" style="left:5%">💧</div>
+          </div>
+        </div>
+        <div class="pipe-info">
+          <strong style="color:var(--accent)">Water Pressure</strong>
+          <span style="color:var(--muted)">The force pushing electrons around. Higher voltage = more push.</span>
+        </div>
+      </div>
+
+      <div class="pipe-row">
+        <div class="pipe-label" style="color:var(--blue)">CURRENT (A)</div>
+        <div class="pipe-visual">
+          <div class="pipe-tube" style="border-color:var(--blue); height:32px; border-radius:16px;">
+            <div class="pipe-fill" style="background:var(--blue); width:100%;"></div>
+            <div class="pipe-flow" style="left:5%">💧</div>
+            <div class="pipe-flow" style="left:5%; animation-delay:0.4s">💧</div>
+            <div class="pipe-flow" style="left:5%; animation-delay:0.8s">💧</div>
+          </div>
+        </div>
+        <div class="pipe-info">
+          <strong style="color:var(--blue)">Flow Rate</strong>
+          <span style="color:var(--muted)">How many electrons pass a point per second. Measured in Amps.</span>
+        </div>
+      </div>
+
+      <div class="pipe-row">
+        <div class="pipe-label" style="color:var(--red)">RESISTANCE (Ω)</div>
+        <div class="pipe-visual" style="position:relative;">
+          <div style="width:30%; height:18px; border-radius:9px 0 0 9px; border:2px solid var(--red); border-right:none; background:rgba(245,66,66,0.15);"></div>
+          <div style="width:40%; height:10px; border-top:2px solid var(--red); border-bottom:2px solid var(--red); background:rgba(245,66,66,0.25); display:flex; align-items:center; justify-content:center;">
+            <span style="font-size:0.6rem; color:var(--red); font-family:var(--mono)">NARROW</span>
+          </div>
+          <div style="width:30%; height:18px; border-radius:0 9px 9px 0; border:2px solid var(--red); border-left:none; background:rgba(245,66,66,0.15);"></div>
+        </div>
+        <div class="pipe-info">
+          <strong style="color:var(--red)">Pipe Narrowing</strong>
+          <span style="color:var(--muted)">Restricts flow. More resistance = less current for same voltage.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── INTERACTIVE PIPE SANDBOX ── -->
+  <div class="card" style="border-color: var(--blue);">
+    <h3>Interactive Pipe — Change Two, See the Third</h3>
+    <p style="font-family:var(--mono);font-size:0.75rem;color:var(--muted);margin-bottom:1.5rem;">Lock any two sliders and watch the third value respond. The pipe diagram updates to show what's actually happening.</p>
+
+    <div style="display:flex; flex-wrap:wrap; gap:2rem; align-items:flex-start;">
+
+      <!-- SVG PIPE DIAGRAM -->
+      <div style="flex:1; min-width:260px;">
+        <svg id="pipe-svg" viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:380px;">
+          <!-- Tank (voltage = height of water) -->
+          <rect x="8" y="10" width="44" height="100" rx="3" fill="#1a1a1a" stroke="#f5a623" stroke-width="1.5" id="pipe-tank-outline"/>
+          <!-- Water fill in tank -->
+          <rect id="pipe-tank-fill" x="9" y="50" width="42" height="59" rx="0 0 2 2" fill="rgba(245,166,35,0.25)"/>
+          <!-- Tank label -->
+          <text x="30" y="122" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f5a623">VOLTAGE</text>
+          <text id="pipe-v-label" x="30" y="132" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f5a623">9V</text>
+
+          <!-- Pipe body left section -->
+          <rect id="pipe-left" x="52" y="95" width="40" height="18" rx="0" fill="rgba(66,200,245,0.1)" stroke="#42c8f5" stroke-width="1.5"/>
+
+          <!-- Constriction (resistance) -->
+          <rect id="pipe-constrict-outer" x="92" y="88" width="80" height="32" rx="4" fill="#1a1a1a" stroke="#f54242" stroke-width="1.5"/>
+          <rect id="pipe-constrict-inner" x="92" y="99" width="80" height="10" rx="0" fill="rgba(245,66,66,0.2)"/>
+          <text id="pipe-r-label" x="132" y="96" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f54242">470Ω</text>
+          <text id="pipe-r-narrow-label" x="132" y="130" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f54242">NARROW</text>
+
+          <!-- Pipe body right section -->
+          <rect id="pipe-right" x="172" y="95" width="90" height="18" rx="0" fill="rgba(66,200,245,0.1)" stroke="#42c8f5" stroke-width="1.5"/>
+
+          <!-- Droplets container — JS will populate -->
+          <g id="pipe-drops"></g>
+
+          <!-- Current label -->
+          <text x="217" y="122" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#42c8f5">CURRENT</text>
+          <text id="pipe-i-label" x="217" y="132" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#42c8f5">19mA</text>
+
+          <!-- Exit arrow -->
+          <polygon id="pipe-arrow" points="262,100 262,113 274,106" fill="#42c8f5" opacity="0.8"/>
+          <line x1="273" y1="106" x2="292" y2="106" stroke="#42c8f5" stroke-width="2"/>
+        </svg>
+
+        <!-- Insight callout -->
+        <div id="pipe-insight" style="margin-top:0.75rem; padding:0.6rem 0.8rem; background:var(--surface2); border-left:3px solid var(--accent2); font-family:var(--mono); font-size:0.75rem; color:var(--accent2); line-height:1.5;"></div>
+      </div>
+
+      <!-- SLIDERS -->
+      <div style="flex:1; min-width:220px; display:flex; flex-direction:column; gap:1.2rem;">
+
+        <!-- VOLTAGE slider -->
+        <div class="pipe-slider-block" id="block-v">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+            <div>
+              <span style="font-family:var(--mono);font-size:0.7rem;letter-spacing:0.08em;color:var(--accent);">VOLTAGE (V)</span>
+              <span style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-left:0.5rem;">Water pressure</span>
+            </div>
+            <label style="display:flex;align-items:center;gap:0.3rem;font-family:var(--mono);font-size:0.68rem;color:var(--muted);cursor:pointer;">
+              <input type="checkbox" id="lock-v" onchange="pipeUpdate('lock')" style="accent-color:var(--accent);"> LOCK
+            </label>
+          </div>
+          <input type="range" id="slider-v" min="1" max="20" step="0.5" value="9" oninput="pipeUpdate('v')" style="width:100%; accent-color:var(--accent);">
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.68rem;color:var(--muted);"><span>1V</span><span id="val-v" style="color:var(--accent);font-weight:700;">9.0V</span><span>20V</span></div>
+        </div>
+
+        <!-- CURRENT slider -->
+        <div class="pipe-slider-block" id="block-i">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+            <div>
+              <span style="font-family:var(--mono);font-size:0.7rem;letter-spacing:0.08em;color:var(--blue);">CURRENT (I)</span>
+              <span style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-left:0.5rem;">Flow rate</span>
+            </div>
+            <label style="display:flex;align-items:center;gap:0.3rem;font-family:var(--mono);font-size:0.68rem;color:var(--muted);cursor:pointer;">
+              <input type="checkbox" id="lock-i" onchange="pipeUpdate('lock')" style="accent-color:var(--blue);"> LOCK
+            </label>
+          </div>
+          <input type="range" id="slider-i" min="1" max="100" step="1" value="19" oninput="pipeUpdate('i')" style="width:100%; accent-color:var(--blue);">
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.68rem;color:var(--muted);"><span>1mA</span><span id="val-i" style="color:var(--blue);font-weight:700;">19mA</span><span>100mA</span></div>
+        </div>
+
+        <!-- RESISTANCE slider -->
+        <div class="pipe-slider-block" id="block-r">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+            <div>
+              <span style="font-family:var(--mono);font-size:0.7rem;letter-spacing:0.08em;color:var(--red);">RESISTANCE (R)</span>
+              <span style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-left:0.5rem;">Pipe width</span>
+            </div>
+            <label style="display:flex;align-items:center;gap:0.3rem;font-family:var(--mono);font-size:0.68rem;color:var(--muted);cursor:pointer;">
+              <input type="checkbox" id="lock-r" onchange="pipeUpdate('lock')" style="accent-color:var(--red);"> LOCK
+            </label>
+          </div>
+          <input type="range" id="slider-r" min="10" max="2000" step="10" value="470" oninput="pipeUpdate('r')" style="width:100%; accent-color:var(--red);">
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.68rem;color:var(--muted);"><span>10Ω</span><span id="val-r" style="color:var(--red);font-weight:700;">470Ω</span><span>2kΩ</span></div>
+        </div>
+
+        <!-- Lock hint -->
+        <div id="lock-hint" style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);padding:0.5rem 0.75rem;border:1px dashed var(--border);line-height:1.5;">
+          💡 Lock two values to see how the third must change
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, #1a1a1a 0%, #1f1a0f 100%);">
+    <h3>The Key Insight</h3>
+    <p style="font-family: var(--mono); font-size: 0.85rem; line-height: 1.8; color: var(--text);">
+      If you increase the <span style="color:var(--accent)">pressure (voltage)</span> without changing the pipe narrowing, more water (current) flows.<br><br>
+      If you narrow the pipe more (increase <span style="color:var(--red)">resistance</span>), less water (current) flows for the same pressure.<br><br>
+      These three things are always connected — change one, and another must change. That relationship <em>is</em> Ohm's Law.
+    </p>
+  </div>
+</section>
+
+<!-- ────────────────── OHM'S LAW ────────────────── -->
+<section id="s-ohm" class="section">
+  <div class="section-title">Ohm's Law</div>
+  <div class="section-sub">// V = I × R — THE ONLY EQUATION YOU NEED TODAY</div>
+
+  <div class="card">
+    <h3>The Triangle</h3>
+    <div class="ohm-container">
+      <div class="ohm-triangle">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Triangle outline -->
+          <polygon points="100,15 185,175 15,175" stroke="#2e2e2e" stroke-width="2" fill="#1a1a1a"/>
+          <!-- Top cell: V -->
+          <polygon points="100,20 140,95 60,95" fill="rgba(245,166,35,0.2)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="100" y="68" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="26" fill="#f5a623">V</text>
+          <!-- Bottom left: I -->
+          <polygon points="60,100 100,175 20,175" fill="rgba(66,200,245,0.2)" stroke="var(--blue)" stroke-width="1.5"/>
+          <text x="57" y="150" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="26" fill="#42c8f5">I</text>
+          <!-- Bottom right: R -->
+          <polygon points="140,100 180,175 100,175" fill="rgba(245,66,66,0.2)" stroke="var(--red)" stroke-width="1.5"/>
+          <text x="143" y="150" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="26" fill="#f54242">R</text>
+          <!-- Divider lines -->
+          <line x1="60" y1="97" x2="140" y2="97" stroke="#2e2e2e" stroke-width="2"/>
+          <line x1="100" y1="97" x2="100" y2="175" stroke="#2e2e2e" stroke-width="2"/>
+          <text x="100" y="193" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#555">cover the unknown to find the formula</text>
+        </svg>
+      </div>
+
+      <div class="ohm-cells">
+        <div class="formula-row">
+          <div class="formula-badge" style="color:var(--accent)">V = I×R</div>
+          <div class="formula-text">To find <strong style="color:var(--text)">Voltage</strong>:<br>multiply Current × Resistance</div>
+        </div>
+        <div class="formula-row">
+          <div class="formula-badge" style="color:var(--blue)">I = V÷R</div>
+          <div class="formula-text">To find <strong style="color:var(--text)">Current</strong>:<br>divide Voltage by Resistance</div>
+        </div>
+        <div class="formula-row">
+          <div class="formula-badge" style="color:var(--red)">R = V÷I</div>
+          <div class="formula-text">To find <strong style="color:var(--text)">Resistance</strong>:<br>divide Voltage by Current</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Live Calculator — Try It</h3>
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label>VOLTAGE (V) — volts</label>
+        <input type="number" id="cv" placeholder="e.g. 9" oninput="calcOhm('v')">
+      </div>
+      <div class="calc-field">
+        <label>CURRENT (I) — amps</label>
+        <input type="number" id="ci" placeholder="e.g. 0.02" oninput="calcOhm('i')">
+      </div>
+      <div class="calc-field">
+        <label>RESISTANCE (R) — ohms</label>
+        <input type="number" id="cr" placeholder="e.g. 470" oninput="calcOhm('r')">
+      </div>
+    </div>
+    <p class="calc-hint">Fill in any two fields — the third will be calculated automatically</p>
+  </div>
+
+  <div class="card" style="border-left: 3px solid var(--accent2);">
+    <h3>Real-World Example: Choosing an LED Resistor</h3>
+    <p style="font-family:var(--mono); font-size:0.82rem; line-height:1.8; color:var(--muted)">
+      You have a <span style="color:var(--text)">9V battery</span>. Your LED needs <span style="color:var(--accent)">2V</span> and <span style="color:var(--blue)">20mA (0.02A)</span>.<br>
+      The resistor must drop the remaining <span style="color:var(--accent)">7V</span> (9V − 2V = 7V).<br><br>
+      R = V ÷ I = <span style="color:var(--accent)">7</span> ÷ <span style="color:var(--blue)">0.02</span> = <span style="color:var(--accent2)">350Ω → use a 390Ω (next standard value up)</span>
+    </p>
+  </div>
+</section>
+
+<!-- ────────────────── POWER ────────────────── -->
+<section id="s-power" class="section">
+  <div class="section-title">Power</div>
+  <div class="section-sub">// P = I × V — WHY COMPONENTS HAVE RATINGS</div>
+
+  <div class="card">
+    <h3>What is Power?</h3>
+    <p style="font-family:var(--mono); font-size:0.82rem; line-height:1.8; color:var(--muted); margin-bottom:1rem;">
+      Power (measured in Watts) is the rate at which energy is used. Every component has a maximum power rating — exceed it and it gets hot, then breaks.
+      <br><br>
+      <span style="color:var(--accent2); font-size:1rem;">P = I × V</span>&nbsp;&nbsp;or&nbsp;&nbsp;<span style="color:var(--accent2);">P = I² × R</span>&nbsp;&nbsp;or&nbsp;&nbsp;<span style="color:var(--accent2);">P = V² ÷ R</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>USB Port Power Budget — Interactive</h3>
+    <div class="power-demo">
+      <div class="usb-port-anim">
+        <svg width="90" height="90" viewBox="0 0 90 90">
+          <rect x="15" y="25" width="60" height="40" rx="5" fill="#242424" stroke="#444" stroke-width="2"/>
+          <rect x="25" y="35" width="40" height="20" rx="2" fill="#111" stroke="#333"/>
+          <text x="45" y="50" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#f5a623">5V / 2A</text>
+          <text x="45" y="80" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#555">USB-A PORT</text>
+        </svg>
+        <div class="power-bar-wrap">
+          <div id="power-used-label">0W used of 10W</div>
+          <div class="power-bar-track">
+            <div class="power-bar-fill" id="power-bar" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="over-label" id="over-label">⚠ OVER LIMIT — port will cut out</div>
+      </div>
+      <div class="power-scenarios">
+        <p style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;">CLICK A DEVICE TO SEE ITS DRAW:</p>
+        <button class="scenario-btn" onclick="setPower(this, 0.5, false)"><span>Arduino Uno</span><span class="watts">0.5W</span></button>
+        <button class="scenario-btn" onclick="setPower(this, 1, false)"><span>Raspberry Pi Zero</span><span class="watts">1W</span></button>
+        <button class="scenario-btn" onclick="setPower(this, 3, false)"><span>Raspberry Pi 4</span><span class="watts">3W</span></button>
+        <button class="scenario-btn" onclick="setPower(this, 2.5, false)"><span>LED Strip (1m)</span><span class="watts">2.5W</span></button>
+        <button class="scenario-btn over" onclick="setPower(this, 12, true)"><span>Phone Fast Charge</span><span class="watts">12W</span></button>
+        <button class="scenario-btn over" onclick="setPower(this, 65, true)"><span>Laptop Charger</span><span class="watts">65W</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── SERIES vs PARALLEL ────────────────── -->
+<section id="s-series" class="section">
+  <div class="section-title">Series vs Parallel</div>
+  <div class="section-sub">// HOW YOU CONNECT COMPONENTS CHANGES EVERYTHING</div>
+
+  <div class="card">
+    <div class="circuit-tabs">
+      <button class="circuit-tab active" onclick="showCircuit('series', this)">Series</button>
+      <button class="circuit-tab" onclick="showCircuit('parallel', this)">Parallel</button>
+    </div>
+
+    <div id="cv-series" class="circuit-view active">
+      <div class="circuit-svg-wrap">
+        <svg viewBox="0 0 340 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Battery -->
+          <line x1="30" y1="60" x2="30" y2="140" stroke="#f5a623" stroke-width="2"/>
+          <line x1="20" y1="80" x2="40" y2="80" stroke="#f5a623" stroke-width="3"/>
+          <line x1="23" y1="95" x2="37" y2="95" stroke="#f5a623" stroke-width="1.5"/>
+          <line x1="20" y1="110" x2="40" y2="110" stroke="#f5a623" stroke-width="3"/>
+          <line x1="23" y1="125" x2="37" y2="125" stroke="#f5a623" stroke-width="1.5"/>
+          <text x="30" y="155" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#f5a623">9V</text>
+          <!-- Wires top -->
+          <line x1="30" y1="60" x2="170" y2="60" stroke="#42c8f5" stroke-width="2"/>
+          <!-- Resistor 1 -->
+          <rect x="90" y="50" width="40" height="20" rx="3" fill="#242424" stroke="#f54242" stroke-width="1.5"/>
+          <text x="110" y="64" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f54242">R1</text>
+          <!-- Resistor 2 -->
+          <rect x="150" y="50" width="40" height="20" rx="3" fill="#242424" stroke="#f54242" stroke-width="1.5"/>
+          <text x="170" y="64" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f54242">R2</text>
+          <!-- LED -->
+          <line x1="210" y1="60" x2="225" y2="60" stroke="#42c8f5" stroke-width="2"/>
+          <polygon points="225,50 225,70 245,60" fill="rgba(66,200,245,0.3)" stroke="#42c8f5" stroke-width="1.5"/>
+          <line x1="245" y1="50" x2="245" y2="70" stroke="#42c8f5" stroke-width="1.5"/>
+          <line x1="245" y1="60" x2="310" y2="60" stroke="#42c8f5" stroke-width="2"/>
+          <!-- Wire down right -->
+          <line x1="310" y1="60" x2="310" y2="140" stroke="#42c8f5" stroke-width="2"/>
+          <!-- Wire bottom -->
+          <line x1="30" y1="140" x2="310" y2="140" stroke="#42c8f5" stroke-width="2"/>
+          <!-- Current arrows -->
+          <text x="60" y="55" font-family="Space Mono" font-size="11" fill="#42f57e">→</text>
+          <text x="300" y="125" font-family="Space Mono" font-size="11" fill="#42f57e">↓</text>
+          <text x="150" y="133" font-family="Space Mono" font-size="11" fill="#42f57e">←</text>
+          <text x="22" y="75" font-family="Space Mono" font-size="11" fill="#42f57e">↑</text>
+          <!-- Label -->
+          <text x="170" y="185" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#555">ONE PATH — SAME CURRENT EVERYWHERE</text>
+        </svg>
+      </div>
+      <div class="circuit-facts">
+        <div class="fact" style="border-color:var(--blue)"><strong style="color:var(--blue)">Current</strong> is the same through every component</div>
+        <div class="fact" style="border-color:var(--accent)"><strong style="color:var(--accent)">Voltage</strong> is shared — each component gets a portion</div>
+        <div class="fact" style="border-color:var(--red)"><strong style="color:var(--red)">Resistance</strong> adds up: R_total = R1 + R2 + R3…</div>
+        <div class="fact" style="border-color:var(--muted)">If one component fails open, the whole circuit breaks (Christmas lights)</div>
+      </div>
+    </div>
+
+    <div id="cv-parallel" class="circuit-view">
+      <div class="circuit-svg-wrap">
+        <svg viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Battery -->
+          <line x1="30" y1="50" x2="30" y2="170" stroke="#f5a623" stroke-width="2"/>
+          <line x1="20" y1="90" x2="40" y2="90" stroke="#f5a623" stroke-width="3"/>
+          <line x1="23" y1="105" x2="37" y2="105" stroke="#f5a623" stroke-width="1.5"/>
+          <line x1="20" y1="120" x2="40" y2="120" stroke="#f5a623" stroke-width="3"/>
+          <line x1="23" y1="135" x2="37" y2="135" stroke="#f5a623" stroke-width="1.5"/>
+          <text x="30" y="185" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#f5a623">9V</text>
+          <!-- Top and bottom rails -->
+          <line x1="30" y1="50" x2="310" y2="50" stroke="#42c8f5" stroke-width="2"/>
+          <line x1="30" y1="170" x2="310" y2="170" stroke="#42c8f5" stroke-width="2"/>
+          <!-- Branch 1: Resistor -->
+          <line x1="120" y1="50" x2="120" y2="80" stroke="#42c8f5" stroke-width="2"/>
+          <rect x="100" y="80" width="40" height="20" rx="3" fill="#242424" stroke="#f54242" stroke-width="1.5"/>
+          <text x="120" y="94" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f54242">R1</text>
+          <line x1="120" y1="100" x2="120" y2="170" stroke="#42c8f5" stroke-width="2"/>
+          <!-- Branch 2: Resistor -->
+          <line x1="210" y1="50" x2="210" y2="80" stroke="#42c8f5" stroke-width="2"/>
+          <rect x="190" y="80" width="40" height="20" rx="3" fill="#242424" stroke="#f54242" stroke-width="1.5"/>
+          <text x="210" y="94" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f54242">R2</text>
+          <line x1="210" y1="100" x2="210" y2="170" stroke="#42c8f5" stroke-width="2"/>
+          <!-- Branch 3: LED -->
+          <line x1="290" y1="50" x2="290" y2="80" stroke="#42c8f5" stroke-width="2"/>
+          <polygon points="278,80 302,80 290,100" fill="rgba(66,200,245,0.3)" stroke="#42c8f5" stroke-width="1.5"/>
+          <line x1="278" y1="100" x2="302" y2="100" stroke="#42c8f5" stroke-width="1.5"/>
+          <line x1="290" y1="100" x2="290" y2="170" stroke="#42c8f5" stroke-width="2"/>
+          <!-- Current splits label -->
+          <text x="170" y="205" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#555">MULTIPLE PATHS — CURRENT SPLITS</text>
+        </svg>
+      </div>
+      <div class="circuit-facts">
+        <div class="fact" style="border-color:var(--accent)"><strong style="color:var(--accent)">Voltage</strong> is the same across every branch</div>
+        <div class="fact" style="border-color:var(--blue)"><strong style="color:var(--blue)">Current</strong> splits between branches (more paths = more total current)</div>
+        <div class="fact" style="border-color:var(--red)"><strong style="color:var(--red)">Resistance</strong> decreases overall: 1/R_total = 1/R1 + 1/R2…</div>
+        <div class="fact" style="border-color:var(--muted)">If one branch fails, others keep working (house wiring)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── COMPONENTS ────────────────── -->
+<section id="s-components" class="section">
+  <div class="section-title">Component Tour</div>
+  <div class="section-sub">// CLICK ANY COMPONENT TO LEARN MORE</div>
+
+  <div class="card">
+    <div class="components-grid" id="comp-grid"></div>
+  </div>
+
+  <div class="comp-detail" id="comp-modal" onclick="closeModal(event)">
+    <div class="comp-detail-inner" id="comp-modal-inner">
+      <button class="close-btn" onclick="closeModal(null, true)">✕ CLOSE</button>
+      <div id="comp-modal-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── SCHEMATICS ────────────────── -->
+<section id="s-schematics" class="section">
+  <div class="section-title">Reading Schematics</div>
+  <div class="section-sub">// A MAP OF YOUR CIRCUIT — SAME CIRCUIT, TWO VIEWS</div>
+
+  <div class="card">
+    <h3>LED + Resistor Circuit — Schematic vs Real World</h3>
+    <div class="schematic-wrap">
+      <div class="schematic-svg">
+        <p style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.08em;">SCHEMATIC (standard symbols)</p>
+        <svg viewBox="0 0 300 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Battery -->
+          <line x1="30" y1="40" x2="30" y2="140" stroke="#f5a623" stroke-width="2"/>
+          <line x1="18" y1="65" x2="42" y2="65" stroke="#f5a623" stroke-width="3"/>
+          <line x1="22" y1="80" x2="38" y2="80" stroke="#f5a623" stroke-width="1.5"/>
+          <line x1="18" y1="95" x2="42" y2="95" stroke="#f5a623" stroke-width="3"/>
+          <line x1="22" y1="110" x2="38" y2="110" stroke="#f5a623" stroke-width="1.5"/>
+          <text x="10" y="63" font-family="Space Mono" font-size="8" fill="#f5a623">+</text>
+          <text x="10" y="115" font-family="Space Mono" font-size="8" fill="#f5a623">−</text>
+          <text x="30" y="158" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#555">9V</text>
+          <!-- Top wire -->
+          <line x1="30" y1="40" x2="100" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+          <!-- Resistor (zigzag) -->
+          <polyline points="100,40 108,30 116,50 124,30 132,50 140,30 148,50 156,40" stroke="#f54242" stroke-width="2" fill="none"/>
+          <text x="128" y="20" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f54242">R 470Ω</text>
+          <!-- Wire -->
+          <line x1="156" y1="40" x2="200" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+          <!-- LED symbol -->
+          <polygon points="200,28 200,52 224,40" fill="rgba(66,200,245,0.3)" stroke="#42c8f5" stroke-width="1.5"/>
+          <line x1="224" y1="28" x2="224" y2="52" stroke="#42c8f5" stroke-width="1.5"/>
+          <!-- LED light lines -->
+          <line x1="230" y1="30" x2="242" y2="22" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="230" y1="38" x2="242" y2="30" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/>
+          <text x="212" y="20" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#42c8f5">LED</text>
+          <!-- Right wire down -->
+          <line x1="224" y1="40" x2="265" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+          <line x1="265" y1="40" x2="265" y2="140" stroke="#e8e8e8" stroke-width="2"/>
+          <!-- Bottom wire -->
+          <line x1="30" y1="140" x2="265" y2="140" stroke="#e8e8e8" stroke-width="2"/>
+          <!-- Ground symbol -->
+          <line x1="265" y1="140" x2="265" y2="155" stroke="#888" stroke-width="2"/>
+          <line x1="255" y1="155" x2="275" y2="155" stroke="#888" stroke-width="2"/>
+          <line x1="259" y1="160" x2="271" y2="160" stroke="#888" stroke-width="1.5"/>
+          <line x1="263" y1="165" x2="267" y2="165" stroke="#888" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="schematic-svg">
+        <p style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.08em;">BREADBOARD (real world)</p>
+        <svg viewBox="0 0 300 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Breadboard body -->
+          <rect x="60" y="60" width="200" height="80" rx="4" fill="#1e2a1e" stroke="#333" stroke-width="1.5"/>
+          <!-- Holes grid suggestion -->
+          <text x="80" y="78" font-family="Space Mono" font-size="6" fill="#2d4a2d">· · · · · · · · · · · · · · · · · · · · · ·</text>
+          <text x="80" y="90" font-family="Space Mono" font-size="6" fill="#2d4a2d">· · · · · · · · · · · · · · · · · · · · · ·</text>
+          <text x="80" y="102" font-family="Space Mono" font-size="6" fill="#2d4a2d">· · · · · · · · · · · · · · · · · · · · · ·</text>
+          <text x="80" y="114" font-family="Space Mono" font-size="6" fill="#2d4a2d">· · · · · · · · · · · · · · · · · · · · · ·</text>
+          <text x="80" y="126" font-family="Space Mono" font-size="6" fill="#2d4a2d">· · · · · · · · · · · · · · · · · · · · · ·</text>
+          <!-- Red wire from battery + to resistor -->
+          <line x1="30" y1="30" x2="100" y2="30" stroke="#f54242" stroke-width="2.5"/>
+          <line x1="100" y1="30" x2="100" y2="90" stroke="#f54242" stroke-width="2.5"/>
+          <!-- Resistor body -->
+          <rect x="105" y="85" width="50" height="12" rx="3" fill="#c4a45a" stroke="#888" stroke-width="1"/>
+          <line x1="100" y1="91" x2="108" y2="91" stroke="#888" stroke-width="1.5"/>
+          <line x1="155" y1="91" x2="162" y2="91" stroke="#888" stroke-width="1.5"/>
+          <text x="130" y="80" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#888">470Ω</text>
+          <!-- Wire resistor to LED -->
+          <line x1="162" y1="91" x2="185" y2="91" stroke="#f5a623" stroke-width="2"/>
+          <!-- LED -->
+          <ellipse cx="197" cy="91" rx="10" ry="10" fill="rgba(66,200,245,0.5)" stroke="#42c8f5" stroke-width="1.5"/>
+          <line x1="187" y1="91" x2="185" y2="91" stroke="#42c8f5" stroke-width="1.5"/>
+          <line x1="207" y1="91" x2="218" y2="91" stroke="#42c8f5" stroke-width="1.5"/>
+          <!-- Black wire from LED to battery - -->
+          <line x1="218" y1="91" x2="240" y2="91" stroke="#888" stroke-width="2"/>
+          <line x1="240" y1="91" x2="240" y2="150" stroke="#888" stroke-width="2"/>
+          <line x1="30" y1="150" x2="240" y2="150" stroke="#888" stroke-width="2"/>
+          <!-- Battery -->
+          <rect x="10" y="60" width="30" height="60" rx="3" fill="#242424" stroke="#f5a623" stroke-width="1.5"/>
+          <text x="25" y="88" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f5a623">9V</text>
+          <line x1="25" y1="60" x2="25" y2="30" stroke="#f54242" stroke-width="2"/>
+          <line x1="25" y1="120" x2="25" y2="150" stroke="#888" stroke-width="2"/>
+          <line x1="30" y1="30" x2="30" y2="30" stroke="#f54242" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Common Schematic Symbols</h3>
+    <div class="schematic-legend">
+      <div class="legend-row"><div class="legend-swatch" style="background:var(--accent); height:3px;"></div><span style="color:var(--accent); font-family:var(--mono); font-size:0.78rem; width:120px;">Battery / Power</span><span style="color:var(--muted); font-family:var(--mono); font-size:0.75rem;">Long line = +, short line = −. Often stacked pairs of lines.</span></div>
+      <div class="legend-row"><div class="legend-swatch" style="background:var(--red); height:3px;"></div><span style="color:var(--red); font-family:var(--mono); font-size:0.78rem; width:120px;">Resistor</span><span style="color:var(--muted); font-family:var(--mono); font-size:0.75rem;">Zigzag (US) or rectangle (EU). Limits current flow.</span></div>
+      <div class="legend-row"><div class="legend-swatch" style="background:var(--blue); height:3px;"></div><span style="color:var(--blue); font-family:var(--mono); font-size:0.78rem; width:120px;">LED</span><span style="color:var(--muted); font-family:var(--mono); font-size:0.75rem;">Triangle pointing to bar. Arrows show light emitting.</span></div>
+      <div class="legend-row"><div class="legend-swatch" style="background:var(--green); height:3px;"></div><span style="color:var(--green); font-family:var(--mono); font-size:0.78rem; width:120px;">Capacitor</span><span style="color:var(--muted); font-family:var(--mono); font-size:0.75rem;">Two parallel lines (or one curved). Stores charge briefly.</span></div>
+      <div class="legend-row"><div class="legend-swatch" style="background:var(--accent2); height:3px;"></div><span style="color:var(--accent2); font-family:var(--mono); font-size:0.78rem; width:120px;">Ground (GND)</span><span style="color:var(--muted); font-family:var(--mono); font-size:0.75rem;">Downward triangle or three shrinking lines = return path.</span></div>
+      <div class="legend-row"><div class="legend-swatch" style="background:var(--muted); height:3px;"></div><span style="color:var(--muted); font-family:var(--mono); font-size:0.78rem; width:120px;">Wire junction</span><span style="color:var(--muted); font-family:var(--mono); font-size:0.75rem;">A dot where wires cross = connected. No dot = wires pass over.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>ELECTRONICS 101 WORKSHOP // REFERENCE DIAGRAMS</footer>
+
+<script>
+// ── NAV ──
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── OHM CALCULATOR ──
+function calcOhm(changed) {
+  const v = document.getElementById('cv');
+  const i = document.getElementById('ci');
+  const r = document.getElementById('cr');
+  [v, i, r].forEach(el => el.classList.remove('result'));
+  const vv = parseFloat(v.value), iv = parseFloat(i.value), rv = parseFloat(r.value);
+  if (changed !== 'v' && !isNaN(iv) && !isNaN(rv)) {
+    v.value = (iv * rv).toFixed(3); v.classList.add('result');
+  } else if (changed !== 'i' && !isNaN(vv) && !isNaN(rv)) {
+    i.value = (vv / rv).toFixed(4); i.classList.add('result');
+  } else if (changed !== 'r' && !isNaN(vv) && !isNaN(iv)) {
+    r.value = (vv / iv).toFixed(2); r.classList.add('result');
+  }
+}
+
+// ── POWER ──
+const USB_MAX = 10;
+let currentPower = 0;
+
+function setPower(btn, watts, isOver) {
+  document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentPower = watts;
+  const pct = Math.min((watts / USB_MAX) * 100, 100);
+  const bar = document.getElementById('power-bar');
+  bar.style.width = pct + '%';
+  bar.style.background = isOver ? 'var(--red)' : watts > 7 ? 'var(--accent)' : 'var(--accent)';
+  document.getElementById('power-used-label').textContent = watts + 'W used of ' + USB_MAX + 'W';
+  document.getElementById('power-used-label').style.color = isOver ? 'var(--red)' : 'var(--text)';
+  const ol = document.getElementById('over-label');
+  isOver ? ol.classList.add('show') : ol.classList.remove('show');
+}
+
+// ── SERIES / PARALLEL ──
+function showCircuit(id, btn) {
+  document.querySelectorAll('.circuit-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.circuit-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('cv-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── COMPONENTS ──
+const components = [
+  {
+    name: 'Resistor',
+    desc: 'Limits current flow',
+    color: '#f54242',
+    svg: `<svg viewBox="0 0 80 40"><line x1="5" y1="20" x2="18" y2="20" stroke="#f54242" stroke-width="2"/><polyline points="18,20 22,10 26,30 30,10 34,30 38,10 42,30 46,20" stroke="#f54242" stroke-width="2" fill="none"/><line x1="46" y1="20" x2="75" y2="20" stroke="#f54242" stroke-width="2"/></svg>`,
+    detail: 'A resistor restricts the flow of electrical current. The more resistance, the less current flows for a given voltage. Measured in Ohms (Ω). They come in standard values — look for the colour code stripes on the body to identify the value.',
+    uses: ['Current limiting', 'Voltage dividers', 'LED protection', 'Pull-up/down']
+  },
+  {
+    name: 'LED',
+    desc: 'Light emitting diode',
+    color: '#42c8f5',
+    svg: `<svg viewBox="0 0 80 50"><line x1="5" y1="25" x2="22" y2="25" stroke="#42c8f5" stroke-width="2"/><polygon points="22,15 22,35 42,25" fill="rgba(66,200,245,0.3)" stroke="#42c8f5" stroke-width="1.5"/><line x1="42" y1="15" x2="42" y2="35" stroke="#42c8f5" stroke-width="1.5"/><line x1="42" y1="25" x2="75" y2="25" stroke="#42c8f5" stroke-width="2"/><line x1="48" y1="18" x2="58" y2="10" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/><line x1="48" y1="25" x2="58" y2="17" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/></svg>`,
+    detail: 'A diode that emits light when current flows through it. Current can only flow one way — the longer leg (anode) goes toward positive. Always needs a resistor in series to avoid burning out. Common forward voltage: red/yellow ~2V, blue/white/green ~3.2V.',
+    uses: ['Indicators', 'Lighting', 'Displays', 'Optocouplers']
+  },
+  {
+    name: 'Capacitor',
+    desc: 'Stores & releases charge',
+    color: '#42f57e',
+    svg: `<svg viewBox="0 0 80 40"><line x1="5" y1="20" x2="34" y2="20" stroke="#42f57e" stroke-width="2"/><line x1="34" y1="8" x2="34" y2="32" stroke="#42f57e" stroke-width="3"/><line x1="40" y1="8" x2="40" y2="32" stroke="#42f57e" stroke-width="3"/><line x1="40" y1="20" x2="75" y2="20" stroke="#42f57e" stroke-width="2"/></svg>`,
+    detail: 'Stores electrical energy in an electric field, like a tiny rechargeable bucket. Charges and discharges quickly. Used in timing circuits (like the 555 timer), smoothing power supplies, and filtering noise. Polarised capacitors (electrolytics) must be inserted the right way around.',
+    uses: ['Timing (555)', 'Filtering', 'Power smoothing', 'Decoupling']
+  },
+  {
+    name: 'Switch',
+    desc: 'Opens & closes a circuit',
+    color: '#f5a623',
+    svg: `<svg viewBox="0 0 80 40"><line x1="5" y1="20" x2="25" y2="20" stroke="#f5a623" stroke-width="2"/><circle cx="25" cy="20" r="3" fill="#f5a623"/><line x1="27" y1="18" x2="50" y2="8" stroke="#f5a623" stroke-width="2"/><circle cx="55" cy="20" r="3" fill="#f5a623"/><line x1="55" y1="20" x2="75" y2="20" stroke="#f5a623" stroke-width="2"/></svg>`,
+    detail: 'Mechanically opens or closes a conducting path. Momentary push buttons are normally open (spring back when released). Toggle switches stay in position. In digital circuits, buttons are usually combined with a pull-up or pull-down resistor to give a clean signal.',
+    uses: ['User input', 'Power control', 'Logic signals']
+  },
+  {
+    name: 'Potentiometer',
+    desc: 'Variable resistor',
+    color: '#e8f542',
+    svg: `<svg viewBox="0 0 80 50"><line x1="5" y1="25" x2="18" y2="25" stroke="#e8f542" stroke-width="2"/><polyline points="18,25 22,15 26,35 30,15 34,35 38,15 42,25" stroke="#e8f542" stroke-width="2" fill="none"/><line x1="42" y1="25" x2="75" y2="25" stroke="#e8f542" stroke-width="2"/><line x1="30" y1="15" x2="30" y2="5" stroke="#e8f542" stroke-width="1.5" stroke-dasharray="3,2"/><polygon points="27,5 33,5 30,0" fill="#e8f542"/></svg>`,
+    detail: 'A resistor with an adjustable wiper that lets you vary resistance from 0 to its maximum value. Turning the knob changes where the wiper sits. Used as volume knobs, brightness controls, and in timing circuits to change frequency. The middle pin is the output (wiper).',
+    uses: ['Volume control', '555 timing', 'Dimmer', 'Sensor calibration']
+  },
+  {
+    name: 'LDR',
+    desc: 'Light dependent resistor',
+    color: '#f5a623',
+    svg: `<svg viewBox="0 0 80 50"><line x1="5" y1="25" x2="18" y2="25" stroke="#f5a623" stroke-width="2"/><rect x="18" y="15" width="30" height="20" rx="2" fill="#1a1a1a" stroke="#f5a623" stroke-width="1.5"/><text x="33" y="29" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f5a623">LDR</text><line x1="48" y1="25" x2="75" y2="25" stroke="#f5a623" stroke-width="2"/><line x1="22" y1="5" x2="30" y2="13" stroke="#e8f542" stroke-width="1.5"/><line x1="30" y1="5" x2="38" y2="13" stroke="#e8f542" stroke-width="1.5"/></svg>`,
+    detail: 'A resistor whose resistance decreases as light increases. In bright light it might be just a few hundred ohms; in the dark, many megaohms. Pair it with a fixed resistor as a voltage divider to get a signal that changes with light — perfect for a night-light circuit.',
+    uses: ['Night lights', 'Auto-brightness', 'Burglar alarms', 'Dusk sensors']
+  },
+  {
+    name: 'Buzzer',
+    desc: 'Makes sound from electricity',
+    color: '#f54242',
+    svg: `<svg viewBox="0 0 80 50"><ellipse cx="40" cy="25" rx="22" ry="18" fill="rgba(245,66,66,0.15)" stroke="#f54242" stroke-width="1.5"/><text x="40" y="29" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#f54242">♪</text><line x1="5" y1="20" x2="18" y2="20" stroke="#f54242" stroke-width="2"/><line x1="62" y1="30" x2="75" y2="30" stroke="#f54242" stroke-width="2"/></svg>`,
+    detail: 'Converts electrical energy to sound. Active buzzers have a built-in oscillator — just apply power and they beep. Passive buzzers need an oscillating signal (like from a 555 timer) and can produce different frequencies/tones. Check which type you have before wiring up.',
+    uses: ['Alarms', 'Feedback tones', 'Music (passive)', 'Alerts']
+  },
+  {
+    name: '555 Timer',
+    desc: 'Versatile timing IC',
+    color: '#a742f5',
+    svg: `<svg viewBox="0 0 80 60"><rect x="20" y="10" width="40" height="40" rx="2" fill="#1a1a1a" stroke="#a742f5" stroke-width="1.5"/><text x="40" y="34" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="11" fill="#a742f5">555</text><line x1="5" y1="20" x2="20" y2="20" stroke="#888" stroke-width="1.5"/><line x1="5" y1="30" x2="20" y2="30" stroke="#888" stroke-width="1.5"/><line x1="5" y1="40" x2="20" y2="40" stroke="#888" stroke-width="1.5"/><line x1="60" y1="20" x2="75" y2="20" stroke="#888" stroke-width="1.5"/><line x1="60" y1="30" x2="75" y2="30" stroke="#888" stroke-width="1.5"/><line x1="60" y1="40" x2="75" y2="40" stroke="#888" stroke-width="1.5"/></svg>`,
+    detail: 'One of the most popular ICs ever made. In astable mode it oscillates continuously, blinking an LED or driving a buzzer at a set frequency — the rate is controlled by two resistors and a capacitor. In monostable mode, it produces a single timed pulse when triggered. Extremely useful for beginners.',
+    uses: ['LED blinker', 'Tone generator', 'PWM', 'Timing pulses']
+  }
+];
+
+function buildComponents() {
+  const grid = document.getElementById('comp-grid');
+  components.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = 'comp-card';
+    div.style.borderColor = '#2e2e2e';
+    div.innerHTML = `<div class="comp-symbol">${c.svg}</div><div class="comp-name" style="color:${c.color}">${c.name}</div><div class="comp-desc">${c.desc}</div>`;
+    div.onmouseenter = () => div.style.borderColor = c.color;
+    div.onmouseleave = () => div.style.borderColor = '#2e2e2e';
+    div.onclick = () => openModal(c);
+    grid.appendChild(div);
+  });
+}
+
+function openModal(c) {
+  const body = document.getElementById('comp-modal-body');
+  body.innerHTML = `<h2>${c.name}</h2><p style="color:var(--accent2);font-family:var(--mono);font-size:0.8rem;margin-bottom:0.75rem;">${c.desc}</p><p>${c.detail}</p><div class="comp-uses"><p style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;">COMMON USES:</p>${c.uses.map(u=>`<span>${u}</span>`).join('')}</div>`;
+  document.getElementById('comp-modal').classList.add('open');
+}
+
+function closeModal(e, force) {
+  if (force || e.target.id === 'comp-modal') {
+    document.getElementById('comp-modal').classList.remove('open');
+  }
+}
+
+buildComponents();
+
+// ── INTERACTIVE PIPE SANDBOX ──
+let pipeAnimFrame = null;
+let droplets = [];
+
+function pipeUpdate(changed) {
+  const lockV = document.getElementById('lock-v').checked;
+  const lockI = document.getElementById('lock-i').checked;
+  const lockR = document.getElementById('lock-r').checked;
+
+  const lockedCount = [lockV, lockI, lockR].filter(Boolean).length;
+
+  // Update lock hint
+  const hint = document.getElementById('lock-hint');
+  if (lockedCount === 0) {
+    hint.textContent = '💡 Lock two values to see how the third must change';
+    hint.style.borderColor = 'var(--border)';
+    hint.style.color = 'var(--muted)';
+  } else if (lockedCount === 1) {
+    hint.textContent = '🔒 One locked — lock one more to pin two values';
+    hint.style.borderColor = 'var(--accent)';
+    hint.style.color = 'var(--accent)';
+  } else if (lockedCount === 2) {
+    hint.textContent = '🔒🔒 Two locked — move the free slider to see the third respond';
+    hint.style.borderColor = 'var(--accent2)';
+    hint.style.color = 'var(--accent2)';
+  } else {
+    hint.textContent = '⚠ Can\'t lock all three — unlock one to continue';
+    hint.style.borderColor = 'var(--red)';
+    hint.style.color = 'var(--red)';
+    return;
+  }
+
+  let V = parseFloat(document.getElementById('slider-v').value);
+  let I = parseFloat(document.getElementById('slider-i').value) / 1000; // mA → A
+  let R = parseFloat(document.getElementById('slider-r').value);
+
+  // If two are locked, derive the third
+  if (lockedCount === 2 && changed !== 'lock') {
+    if (!lockV && lockI && lockR) { V = I * R; V = Math.max(1, Math.min(20, V)); document.getElementById('slider-v').value = V; }
+    else if (lockV && !lockI && lockR) { I = V / R; I = Math.max(0.001, Math.min(0.1, I)); document.getElementById('slider-i').value = Math.round(I * 1000); }
+    else if (lockV && lockI && !lockR) { R = V / I; R = Math.max(10, Math.min(2000, R)); document.getElementById('slider-r').value = R; }
+  } else if (lockedCount < 2) {
+    // Free mode: V and R set, derive I
+    if (changed === 'v' || changed === 'r') { I = V / R; I = Math.max(0.001, Math.min(0.1, I)); document.getElementById('slider-i').value = Math.round(I * 1000); }
+    else if (changed === 'i') { R = V / I; R = Math.max(10, Math.min(2000, R)); document.getElementById('slider-r').value = R; }
+  }
+
+  // Re-read final values
+  V = parseFloat(document.getElementById('slider-v').value);
+  I = parseFloat(document.getElementById('slider-i').value) / 1000;
+  R = parseFloat(document.getElementById('slider-r').value);
+
+  // Update labels
+  document.getElementById('val-v').textContent = V.toFixed(1) + 'V';
+  document.getElementById('val-i').textContent = Math.round(I * 1000) + 'mA';
+  document.getElementById('val-r').textContent = R >= 1000 ? (R/1000).toFixed(1) + 'kΩ' : Math.round(R) + 'Ω';
+
+  // Dim locked sliders
+  ['v','i','r'].forEach(x => {
+    const locked = document.getElementById('lock-' + x).checked;
+    document.getElementById('slider-' + x).style.opacity = locked ? '0.4' : '1';
+    document.getElementById('block-' + x).style.opacity = locked ? '0.7' : '1';
+  });
+
+  // Update SVG pipe diagram
+  updatePipeSVG(V, I, R);
+
+  // Update insight text
+  updateInsight(V, I * 1000, R, changed);
+}
+
+function updatePipeSVG(V, I, R) {
+  // Tank fill height: proportional to voltage (1–20V range)
+  const tankFill = document.getElementById('pipe-tank-fill');
+  const fillFrac = (V - 1) / 19; // 0–1
+  const tankH = Math.round(10 + fillFrac * 89); // 10px min height inside 100px tank
+  const tankY = 109 - tankH; // bottom of tank is y=109
+  tankFill.setAttribute('y', tankY);
+  tankFill.setAttribute('height', tankH);
+  tankFill.setAttribute('style', `fill: rgba(245,166,35,${0.15 + fillFrac * 0.4})`);
+
+  // Resistance constriction width: more resistance = narrower inner channel
+  const constrictInner = document.getElementById('pipe-constrict-inner');
+  const rFrac = (R - 10) / 1990; // 0–1
+  const innerH = Math.round(18 - rFrac * 14); // 4px to 18px
+  const innerY = 104 - Math.round(innerH / 2) + 9; // centre in constriction box (y=88, h=32, centre=104)
+  constrictInner.setAttribute('y', innerY);
+  constrictInner.setAttribute('height', innerH);
+  constrictInner.setAttribute('style', `fill: rgba(245,66,66,${0.15 + rFrac * 0.5})`);
+
+  // Constriction outer border colour intensity
+  const rIntensity = Math.round(100 + rFrac * 145);
+  document.getElementById('pipe-constrict-outer').setAttribute('stroke', `rgb(245,${66 + Math.round(rFrac*20)},66)`);
+
+  // Labels
+  document.getElementById('pipe-v-label').textContent = V.toFixed(1) + 'V';
+  const Ima = Math.round(I * 1000);
+  document.getElementById('pipe-i-label').textContent = Ima + 'mA';
+  document.getElementById('pipe-r-label').textContent = R >= 1000 ? (R/1000).toFixed(1)+'kΩ' : Math.round(R)+'Ω';
+
+  // Narrow label changes based on resistance
+  const narrowLabel = document.getElementById('pipe-r-narrow-label');
+  if (R < 200) narrowLabel.textContent = 'WIDE OPEN';
+  else if (R < 600) narrowLabel.textContent = 'NARROW';
+  else if (R < 1200) narrowLabel.textContent = 'VERY NARROW';
+  else narrowLabel.textContent = 'ALMOST CLOSED';
+
+  // Pipe fill colour intensity based on current
+  const iFrac = Math.min(1, I / 0.1);
+  const pipeAlpha = (0.05 + iFrac * 0.35).toFixed(2);
+  document.getElementById('pipe-left').setAttribute('style', `fill:rgba(66,200,245,${pipeAlpha}); stroke:#42c8f5; stroke-width:1.5`);
+  document.getElementById('pipe-right').setAttribute('style', `fill:rgba(66,200,245,${pipeAlpha}); stroke:#42c8f5; stroke-width:1.5`);
+
+  // Arrow opacity from current
+  document.getElementById('pipe-arrow').setAttribute('opacity', (0.2 + iFrac * 0.8).toFixed(2));
+
+  // Animated droplets — recreate based on current level
+  updateDroplets(I);
+}
+
+function updateDroplets(I) {
+  const container = document.getElementById('pipe-drops');
+  // Clear old animation
+  if (pipeAnimFrame) cancelAnimationFrame(pipeAnimFrame);
+  container.innerHTML = '';
+  droplets = [];
+
+  const count = Math.max(1, Math.round(I / 0.01)); // 1 per 10mA, max ~10
+  const cappedCount = Math.min(count, 8);
+  const speed = 0.3 + (I / 0.1) * 1.5; // pixels per frame
+
+  for (let i = 0; i < cappedCount; i++) {
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('r', '4');
+    circle.setAttribute('fill', '#42c8f5');
+    circle.setAttribute('opacity', '0.8');
+    const startX = 55 + (i / cappedCount) * 205;
+    circle.setAttribute('cx', startX);
+    circle.setAttribute('cy', '104');
+    container.appendChild(circle);
+    droplets.push({ el: circle, x: startX });
+  }
+
+  function animateDroplets() {
+    droplets.forEach(d => {
+      d.x += speed;
+      // Reset position when past end of pipe (x ~262)
+      if (d.x > 262) d.x = 55;
+      d.el.setAttribute('cx', d.x);
+      // Squish through constriction
+      const inConstrict = d.x > 92 && d.x < 172;
+      d.el.setAttribute('r', inConstrict ? '2.5' : '4');
+      d.el.setAttribute('opacity', inConstrict ? '0.5' : '0.85');
+    });
+    pipeAnimFrame = requestAnimationFrame(animateDroplets);
+  }
+  animateDroplets();
+}
+
+function updateInsight(V, Ima, R, changed) {
+  const el = document.getElementById('pipe-insight');
+  const lockV = document.getElementById('lock-v').checked;
+  const lockI = document.getElementById('lock-i').checked;
+  const lockR = document.getElementById('lock-r').checked;
+
+  let msg = '';
+  if (lockV && lockR) msg = `With pressure fixed at ${V.toFixed(1)}V and a ${R >= 1000 ? (R/1000).toFixed(1)+'kΩ' : Math.round(R)+'Ω'} restriction, the flow must be exactly ${Ima}mA — you can't change it without changing one of the others.`;
+  else if (lockV && lockI) msg = `To keep ${Ima}mA flowing at ${V.toFixed(1)}V, the resistance must be exactly ${R >= 1000 ? (R/1000).toFixed(1)+'kΩ' : Math.round(R)+'Ω'} — widen or narrow the pipe and the current would change.`;
+  else if (lockI && lockR) msg = `To push ${Ima}mA through ${R >= 1000 ? (R/1000).toFixed(1)+'kΩ' : Math.round(R)+'Ω'} of resistance, you need exactly ${V.toFixed(1)}V of pressure. More resistance needs more voltage to maintain the same flow.`;
+  else if (Ima > 50) msg = `High current (${Ima}mA) — this would need beefy components. Real-world wires and parts have ratings you can't exceed.`;
+  else if (R > 1500) msg = `Very high resistance (${R >= 1000 ? (R/1000).toFixed(1)+'kΩ' : Math.round(R)+'Ω'}) — the pipe is nearly closed. Only a trickle (${Ima}mA) gets through even at ${V.toFixed(1)}V.`;
+  else if (V >= 15) msg = `High voltage (${V.toFixed(1)}V) means strong pressure — even through resistance of ${R >= 1000 ? (R/1000).toFixed(1)+'kΩ' : Math.round(R)+'Ω'}, ${Ima}mA flows. This is why higher voltage = more dangerous.`;
+  else msg = `At ${V.toFixed(1)}V with ${R >= 1000 ? (R/1000).toFixed(1)+'kΩ' : Math.round(R)+'Ω'} resistance → current = V÷R = ${V.toFixed(1)}÷${Math.round(R)} = ${Ima}mA`;
+
+  el.textContent = msg;
+}
+
+// Initialise on load
+pipeUpdate('v');
+</script>
+
+<!-- ────────────────── LM386 AMPLIFIER ────────────────── -->
+<style>
+  /* ── LM386 SECTION ── */
+  .lm-schematic-wrap {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .lm-schematic-wrap svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+  .lm-hotspot {
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .lm-hotspot:hover { opacity: 0.75; }
+
+  .lm-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .lm-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 4px solid;
+    padding: 1rem 1.1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    position: relative;
+  }
+  .lm-card:hover { transform: translateY(-2px); }
+  .lm-card.active { background: #1e1e1e; }
+  .lm-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .lm-card-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.15rem 0.4rem;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .lm-card-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .lm-card-value {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .lm-card-body {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.55;
+    display: none;
+  }
+  .lm-card.active .lm-card-body { display: block; }
+  .lm-card-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.15rem 0.45rem;
+    border: 1px solid var(--border);
+    margin-top: 0.6rem;
+    color: var(--accent2);
+  }
+
+  .lm-step-nav {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .lm-step-btn {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lm-step-btn.active, .lm-step-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(245,166,35,0.08);
+  }
+
+  .lm-step { display: none; }
+  .lm-step.active { display: block; animation: fadeIn 0.25s ease; }
+
+  .lm-tip {
+    background: rgba(66,200,245,0.07);
+    border: 1px solid rgba(66,200,245,0.25);
+    border-left: 3px solid var(--blue);
+    padding: 0.75rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin-top: 1rem;
+  }
+  .lm-tip strong { color: var(--blue); }
+
+  .lm-warn {
+    background: rgba(245,66,66,0.07);
+    border: 1px solid rgba(245,66,66,0.25);
+    border-left: 3px solid var(--red);
+    padding: 0.75rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin-top: 1rem;
+  }
+  .lm-warn strong { color: var(--red); }
+
+  .lm-pinout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .lm-pin-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+  }
+  .lm-pin-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+  .lm-pin-name { width: 80px; flex-shrink: 0; }
+  .lm-pin-desc { color: var(--muted); }
+
+  .signal-animate {
+    animation: signalFlow 2s ease-in-out infinite;
+  }
+  @keyframes signalFlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+</style>
+
+<section id="s-lm386" class="section">
+  <div class="section-title">LM386 Audio Amplifier</div>
+  <div class="section-sub">// YOUR BUILD GUIDE — BEGINNER FRIENDLY, STEP BY STEP</div>
+
+  <!-- Step navigator -->
+  <div class="lm-step-nav">
+    <button class="lm-step-btn active" onclick="lmStep('overview', this)">① Overview</button>
+    <button class="lm-step-btn" onclick="lmStep('schematic', this)">② The Schematic</button>
+    <button class="lm-step-btn" onclick="lmStep('components', this)">③ Components</button>
+    <button class="lm-step-btn" onclick="lmStep('build', this)">④ Build Order</button>
+    <button class="lm-step-btn" onclick="lmStep('test', this)">⑤ Testing</button>
+    <button class="lm-step-btn" onclick="lmStep('layout', this)">⑥ Board Layout</button>
+  </div>
+
+  <!-- ① OVERVIEW -->
+  <div class="lm-step active" id="lms-overview">
+    <div class="card">
+      <h3>What Are We Building?</h3>
+      <p style="font-family:var(--mono);font-size:0.82rem;line-height:1.8;color:var(--muted);">
+        A mono audio amplifier. You plug your phone into it via a 3.5mm headphone jack, and it drives a small speaker loud enough to fill a room. Everything is powered from a USB cable — the same kind of power that charges your phone.<br><br>
+        At the heart of it is a single chip: the <span style="color:var(--accent)">LM386</span>. It takes a tiny audio signal from your phone (just millivolts) and amplifies it to a level that can push a speaker cone back and forth. Everything else in the circuit is there to support that chip — clean power, controlled gain, protecting the speaker, adjusting the volume.
+      </p>
+    </div>
+
+    <div class="card" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap:1rem;">
+      <div style="text-align:center; padding:0.5rem;">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">🔌</div>
+        <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent);font-weight:700;">POWER IN</div>
+        <div style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">5V via USB-A<br>from any phone charger</div>
+      </div>
+      <div style="text-align:center; padding:0.5rem;">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">🎵</div>
+        <div style="font-family:var(--mono);font-size:0.75rem;color:var(--blue);font-weight:700;">AUDIO IN</div>
+        <div style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">Stereo 3.5mm jack<br>summed to mono</div>
+      </div>
+      <div style="text-align:center; padding:0.5rem;">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">🔊</div>
+        <div style="font-family:var(--mono);font-size:0.75rem;color:var(--green);font-weight:700;">AUDIO OUT</div>
+        <div style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">8Ω 0.5W speaker<br>driven by LM386</div>
+      </div>
+      <div style="text-align:center; padding:0.5rem;">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">🎚️</div>
+        <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent2);font-weight:700;">VOLUME</div>
+        <div style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">10kΩ potentiometer<br>controls input level</div>
+      </div>
+    </div>
+
+    <div class="lm-tip">
+      <strong>Before you start:</strong> You've already used resistors, capacitors, and potentiometers on the breadboard today. Every component in this build is something you've already seen — this circuit just combines them in a more purposeful way. If anything looks unfamiliar, the Components tab has a plain-English explanation of every part.
+    </div>
+  </div>
+
+  <!-- ② SCHEMATIC -->
+  <div class="lm-step" id="lms-schematic">
+    <div class="card">
+      <h3>Circuit Schematic — Click Any Component to Learn More</h3>
+      <div class="lm-schematic-wrap">
+        <svg viewBox="0 0 760 440" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; min-width:600px;">
+
+          <!-- ── BACKGROUND ZONES ── -->
+          <rect x="8" y="8" width="140" height="424" rx="4" fill="rgba(245,166,35,0.04)" stroke="rgba(245,166,35,0.15)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="78" y="24" text-anchor="middle" font-family="Space Mono" font-size="8" fill="rgba(245,166,35,0.5)" letter-spacing="1">POWER INPUT</text>
+
+          <rect x="158" y="8" width="160" height="424" rx="4" fill="rgba(66,200,245,0.04)" stroke="rgba(66,200,245,0.15)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="238" y="24" text-anchor="middle" font-family="Space Mono" font-size="8" fill="rgba(66,200,245,0.5)" letter-spacing="1">AUDIO INPUT</text>
+
+          <rect x="328" y="8" width="170" height="424" rx="4" fill="rgba(160,100,245,0.04)" stroke="rgba(160,100,245,0.15)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="413" y="24" text-anchor="middle" font-family="Space Mono" font-size="8" fill="rgba(160,100,245,0.5)" letter-spacing="1">AMPLIFIER CHIP</text>
+
+          <rect x="508" y="8" width="244" height="424" rx="4" fill="rgba(66,245,126,0.04)" stroke="rgba(66,245,126,0.15)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="630" y="24" text-anchor="middle" font-family="Space Mono" font-size="8" fill="rgba(66,245,126,0.5)" letter-spacing="1">OUTPUT STAGE</text>
+
+          <!-- ── POWER RAILS ── -->
+          <!-- +5V rail -->
+          <line x1="20" y1="50" x2="740" y2="50" stroke="#f5a623" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.4"/>
+          <text x="22" y="45" font-family="Space Mono" font-size="9" fill="#f5a623">+5V</text>
+          <!-- GND rail -->
+          <line x1="20" y1="400" x2="740" y2="400" stroke="#888" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.4"/>
+          <text x="22" y="413" font-family="Space Mono" font-size="9" fill="#888">GND</text>
+
+          <!-- ── USB POWER INPUT ── -->
+          <rect x="22" y="90" width="38" height="60" rx="3" fill="#1a1a1a" stroke="#f5a623" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('usb')"/>
+          <text x="41" y="116" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f5a623" class="lm-hotspot" onclick="lmHighlight('usb')">USB</text>
+          <text x="41" y="127" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f5a623" class="lm-hotspot" onclick="lmHighlight('usb')">5V</text>
+          <line x1="41" y1="90" x2="41" y2="50" stroke="#f5a623" stroke-width="1.5"/>
+          <line x1="41" y1="150" x2="41" y2="400" stroke="#888" stroke-width="1.5"/>
+
+          <!-- C5: 470µF bulk cap -->
+          <line x1="80" y1="50" x2="80" y2="100" stroke="#f5a623" stroke-width="1.5"/>
+          <line x1="68" y1="100" x2="92" y2="100" stroke="#42f57e" stroke-width="2.5" class="lm-hotspot" onclick="lmHighlight('c5')"/>
+          <line x1="71" y1="107" x2="89" y2="107" stroke="#42f57e" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('c5')"/>
+          <text x="96" y="105" font-family="Space Mono" font-size="8" fill="#42f57e" class="lm-hotspot" onclick="lmHighlight('c5')">C5</text>
+          <text x="96" y="115" font-family="Space Mono" font-size="7" fill="#555" class="lm-hotspot" onclick="lmHighlight('c5')">470µF</text>
+          <line x1="80" y1="107" x2="80" y2="400" stroke="#888" stroke-width="1.5"/>
+
+          <!-- C6: 100µF decoupling -->
+          <line x1="120" y1="50" x2="120" y2="155" stroke="#f5a623" stroke-width="1.5"/>
+          <line x1="108" y1="155" x2="132" y2="155" stroke="#42f57e" stroke-width="2.5" class="lm-hotspot" onclick="lmHighlight('c6')"/>
+          <line x1="111" y1="162" x2="129" y2="162" stroke="#42f57e" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('c6')"/>
+          <text x="136" y="160" font-family="Space Mono" font-size="8" fill="#42f57e" class="lm-hotspot" onclick="lmHighlight('c6')">C6</text>
+          <text x="136" y="170" font-family="Space Mono" font-size="7" fill="#555" class="lm-hotspot" onclick="lmHighlight('c6')">100µF</text>
+          <!-- C7: 0.1µF ceramic -->
+          <line x1="120" y1="162" x2="120" y2="200" stroke="#f5a623" stroke-width="1.5"/>
+          <line x1="108" y1="200" x2="132" y2="200" stroke="#42f57e" stroke-width="2" class="lm-hotspot" onclick="lmHighlight('c7')"/>
+          <line x1="112" y1="207" x2="128" y2="207" stroke="#42f57e" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('c7')"/>
+          <text x="136" y="205" font-family="Space Mono" font-size="8" fill="#42f57e" class="lm-hotspot" onclick="lmHighlight('c7')">C7</text>
+          <text x="136" y="215" font-family="Space Mono" font-size="7" fill="#555" class="lm-hotspot" onclick="lmHighlight('c7')">0.1µF</text>
+          <line x1="120" y1="207" x2="120" y2="400" stroke="#888" stroke-width="1.5"/>
+
+          <!-- ── AUDIO INPUT SECTION ── -->
+          <!-- 3.5mm Jack -->
+          <rect x="168" y="155" width="44" height="70" rx="3" fill="#1a1a1a" stroke="#42c8f5" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('jack')"/>
+          <text x="190" y="178" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#42c8f5" class="lm-hotspot" onclick="lmHighlight('jack')">3.5mm</text>
+          <text x="190" y="189" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#42c8f5" class="lm-hotspot" onclick="lmHighlight('jack')">JACK</text>
+          <text x="190" y="200" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#42c8f5" class="lm-hotspot" onclick="lmHighlight('jack')">STEREO</text>
+          <!-- Jack GND drops far left of pot GND to avoid overlap -->
+          <line x1="168" y1="220" x2="162" y2="220" stroke="#888" stroke-width="1.5"/>
+          <line x1="162" y1="220" x2="162" y2="400" stroke="#888" stroke-width="1.5"/>
+          <!-- Left channel out -->
+          <line x1="168" y1="168" x2="155" y2="168" stroke="#42c8f5" stroke-width="1.5"/>
+          <line x1="155" y1="168" x2="155" y2="275" stroke="#42c8f5" stroke-width="1.5"/>
+          <!-- Right channel out -->
+          <line x1="168" y1="193" x2="158" y2="193" stroke="#42c8f5" stroke-width="1.5"/>
+          <line x1="158" y1="193" x2="158" y2="290" stroke="#42c8f5" stroke-width="1.5"/>
+
+          <!-- R1: Left summing resistor 10kΩ -->
+          <line x1="155" y1="275" x2="212" y2="275" stroke="#42c8f5" stroke-width="1.5"/>
+          <rect x="212" y="268" width="36" height="14" rx="2" fill="#1e1a0e" stroke="#f54242" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('r1')"/>
+          <text x="230" y="278" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f54242" class="lm-hotspot" onclick="lmHighlight('r1')">R1</text>
+          <text x="230" y="263" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#555" class="lm-hotspot" onclick="lmHighlight('r1')">10kΩ</text>
+          <line x1="248" y1="275" x2="270" y2="275" stroke="#42c8f5" stroke-width="1.5"/>
+
+          <!-- R2: Right summing resistor 10kΩ -->
+          <line x1="158" y1="290" x2="212" y2="290" stroke="#42c8f5" stroke-width="1.5"/>
+          <rect x="212" y="283" width="36" height="14" rx="2" fill="#1e1a0e" stroke="#f54242" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('r2')"/>
+          <text x="230" y="293" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f54242" class="lm-hotspot" onclick="lmHighlight('r2')">R2</text>
+          <text x="230" y="303" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#555" class="lm-hotspot" onclick="lmHighlight('r2')">10kΩ</text>
+          <line x1="248" y1="290" x2="270" y2="290" stroke="#42c8f5" stroke-width="1.5"/>
+
+          <!-- Summing node — vertical join between R1 and R2 outputs -->
+          <line x1="270" y1="275" x2="270" y2="290" stroke="#42c8f5" stroke-width="1.5"/>
+          <circle cx="270" cy="282" r="3" fill="#42c8f5"/>
+
+          <!-- RV1: Volume pot
+               High end (top) receives summing node signal
+               Wiper (middle) goes to pin 3 via route BELOW the chip (avoids crossing chip body)
+               Low end (bottom) goes to GND
+          -->
+          <!-- Summing node to pot high end -->
+          <line x1="270" y1="282" x2="282" y2="282" stroke="#42c8f5" stroke-width="1.5"/>
+          <!-- Pot body -->
+          <rect x="282" y="272" width="30" height="20" rx="2" fill="#1e1a0e" stroke="#e8f542" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('rv1')"/>
+          <text x="297" y="285" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#e8f542" class="lm-hotspot" onclick="lmHighlight('rv1')">RV1</text>
+          <text x="297" y="265" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#555" class="lm-hotspot" onclick="lmHighlight('rv1')">10kΩ VOL</text>
+          <!-- Pot low end to GND — drop straight down from pot bottom -->
+          <line x1="297" y1="292" x2="297" y2="400" stroke="#888" stroke-width="1.5"/>
+          <!-- Wiper exits pot right, drops DOWN and runs BELOW chip to avoid chip body,
+               then rises to pin 3 (chip left side y=222) from below -->
+          <line x1="312" y1="282" x2="322" y2="282" stroke="#e8f542" stroke-width="1.5"/>
+          <!-- Drop to clear routing channel below chip (y=370) -->
+          <line x1="322" y1="282" x2="322" y2="360" stroke="#e8f542" stroke-width="1.5"/>
+          <!-- Run right to below pin 3 x position -->
+          <line x1="322" y1="360" x2="332" y2="360" stroke="#e8f542" stroke-width="1.5"/>
+          <!-- Rise up to pin 3 stub (chip left at x=325, pin 3 at y=222) -->
+          <line x1="332" y1="360" x2="332" y2="222" stroke="#e8f542" stroke-width="1.5"/>
+          <line x1="325" y1="222" x2="332" y2="222" stroke="#e8f542" stroke-width="1.5"/>
+
+          <!-- ── LM386 CHIP ── shifted down to y=130 to make room above for gain loop -->
+          <rect x="338" y="130" width="100" height="200" rx="4" fill="#1a1a1a" stroke="#a742f5" stroke-width="2" class="lm-hotspot" onclick="lmHighlight('lm386')"/>
+          <!-- Chip notch -->
+          <path d="M 378 130 Q 388 120 398 130" fill="#0f0f0f" stroke="#a742f5" stroke-width="1.5"/>
+          <text x="388" y="170" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="13" fill="#a742f5" class="lm-hotspot" onclick="lmHighlight('lm386')">LM386</text>
+          <text x="388" y="186" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#666" class="lm-hotspot" onclick="lmHighlight('lm386')">8-PIN DIP</text>
+
+          <!-- Pin labels inside chip (shifted down 20px to match chip) -->
+          <text x="348" y="205" font-family="Space Mono" font-size="7" fill="#555">1 GAIN</text>
+          <text x="348" y="225" font-family="Space Mono" font-size="7" fill="#555">2 IN−</text>
+          <text x="348" y="245" font-family="Space Mono" font-size="7" fill="#555">3 IN+</text>
+          <text x="348" y="265" font-family="Space Mono" font-size="7" fill="#555">4 GND</text>
+          <text x="390" y="205" font-family="Space Mono" font-size="7" fill="#555" text-anchor="end">8 GAIN</text>
+          <text x="430" y="225" font-family="Space Mono" font-size="7" fill="#555">5 OUT</text>
+          <text x="430" y="245" font-family="Space Mono" font-size="7" fill="#555">6 VS</text>
+          <text x="430" y="265" font-family="Space Mono" font-size="7" fill="#555">7 BYP</text>
+
+          <!-- Pin stubs left (shifted down 20px) -->
+          <line x1="338" y1="202" x2="325" y2="202" stroke="#a742f5" stroke-width="1.5"/>
+          <line x1="338" y1="222" x2="325" y2="222" stroke="#a742f5" stroke-width="1.5"/>
+          <line x1="338" y1="242" x2="325" y2="242" stroke="#a742f5" stroke-width="1.5"/>
+          <line x1="338" y1="262" x2="325" y2="262" stroke="#a742f5" stroke-width="1.5"/>
+          <!-- Pin stubs right (shifted down 20px) -->
+          <line x1="438" y1="202" x2="455" y2="202" stroke="#a742f5" stroke-width="1.5"/>
+          <line x1="438" y1="222" x2="455" y2="222" stroke="#a742f5" stroke-width="1.5"/>
+          <line x1="438" y1="242" x2="455" y2="242" stroke="#a742f5" stroke-width="1.5"/>
+          <line x1="438" y1="262" x2="455" y2="262" stroke="#a742f5" stroke-width="1.5"/>
+
+          <!-- Pin 6 (VS) to +5V — runs up right side of chip, clear of gain loop -->
+          <line x1="455" y1="242" x2="480" y2="242" stroke="#f5a623" stroke-width="1.5"/>
+          <line x1="480" y1="242" x2="480" y2="50" stroke="#f5a623" stroke-width="1.5"/>
+          <!-- Pin 4 (GND) to GND rail -->
+          <line x1="325" y1="262" x2="312" y2="262" stroke="#888" stroke-width="1.5"/>
+          <line x1="312" y1="262" x2="312" y2="400" stroke="#888" stroke-width="1.5"/>
+          <!-- Pin 2 (IN−) to GND — short stub left then down, clear of wiper route -->
+          <line x1="325" y1="222" x2="318" y2="222" stroke="#888" stroke-width="1.5"/>
+          <line x1="318" y1="222" x2="318" y2="400" stroke="#888" stroke-width="1.5"/>
+
+          <!-- ── GAIN LOOP: pin 1 → C1 → R3 → pin 8
+               Routed in clear space ABOVE the chip (chip top = y=130)
+               Loop runs at y=90, well above chip and below +5V rail at y=50 -->
+          <!-- Pin 1 stub exits left, rises to y=90 -->
+          <line x1="325" y1="202" x2="308" y2="202" stroke="#a742f5" stroke-width="1.5"/>
+          <line x1="308" y1="202" x2="308" y2="90" stroke="#a742f5" stroke-width="1.5"/>
+          <!-- Horizontal run at y=90 left to right across chip width -->
+          <line x1="308" y1="90" x2="348" y2="90" stroke="#a742f5" stroke-width="1.5"/>
+          <!-- C1 gain cap at x=348 -->
+          <line x1="348" y1="84" x2="348" y2="96" stroke="#42f57e" stroke-width="2.5" class="lm-hotspot" onclick="lmHighlight('c1')"/>
+          <line x1="355" y1="84" x2="355" y2="96" stroke="#42f57e" stroke-width="2" class="lm-hotspot" onclick="lmHighlight('c1')"/>
+          <text x="351" y="78" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#42f57e" class="lm-hotspot" onclick="lmHighlight('c1')">C1 10µF</text>
+          <!-- Continue to R3 -->
+          <line x1="355" y1="90" x2="372" y2="90" stroke="#a742f5" stroke-width="1.5"/>
+          <!-- R3 gain resistor -->
+          <rect x="372" y="84" width="34" height="12" rx="2" fill="#1e1a0e" stroke="#f54242" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('r3')"/>
+          <text x="389" y="93" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f54242" class="lm-hotspot" onclick="lmHighlight('r3')">R3 1.2kΩ</text>
+          <line x1="406" y1="90" x2="462" y2="90" stroke="#a742f5" stroke-width="1.5"/>
+          <!-- Drop down to pin 8 stub (right side, y=202) -->
+          <line x1="462" y1="90" x2="462" y2="202" stroke="#a742f5" stroke-width="1.5"/>
+          <line x1="455" y1="202" x2="462" y2="202" stroke="#a742f5" stroke-width="1.5"/>
+          <!-- Labels for gain loop -->
+          <text x="308" y="88" font-family="Space Mono" font-size="7" fill="#666">pin1</text>
+          <text x="462" y="88" font-family="Space Mono" font-size="7" fill="#666" text-anchor="end">pin8</text>
+
+          <!-- Bypass cap C4: pin 7 (y=262) exits right, cap, then GND -->
+          <line x1="455" y1="262" x2="493" y2="262" stroke="#42f57e" stroke-width="1.5"/>
+          <line x1="493" y1="254" x2="493" y2="270" stroke="#42f57e" stroke-width="2.5" class="lm-hotspot" onclick="lmHighlight('c4')"/>
+          <line x1="499" y1="254" x2="499" y2="270" stroke="#42f57e" stroke-width="2" class="lm-hotspot" onclick="lmHighlight('c4')"/>
+          <text x="496" y="250" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#42f57e" class="lm-hotspot" onclick="lmHighlight('c4')">C4</text>
+          <text x="496" y="280" text-anchor="middle" font-family="Space Mono" font-size="6" fill="#555" class="lm-hotspot" onclick="lmHighlight('c4')">0.1µF</text>
+          <line x1="499" y1="262" x2="530" y2="262" stroke="#888" stroke-width="1.5"/>
+          <line x1="530" y1="262" x2="530" y2="400" stroke="#888" stroke-width="1.5"/>
+
+          <!-- ── OUTPUT STAGE ── -->
+          <!-- Pin 5 (OUT) exits right -->
+          <line x1="455" y1="222" x2="522" y2="222" stroke="#42f57e" stroke-width="2"/>
+
+          <!-- C2: Output coupling cap 250µF — vertical, between pin5 level and output line above -->
+          <line x1="522" y1="222" x2="522" y2="192" stroke="#42f57e" stroke-width="2"/>
+          <line x1="510" y1="192" x2="534" y2="192" stroke="#42f57e" stroke-width="3" class="lm-hotspot" onclick="lmHighlight('c2')"/>
+          <line x1="513" y1="185" x2="531" y2="185" stroke="#42f57e" stroke-width="2" class="lm-hotspot" onclick="lmHighlight('c2')"/>
+          <text x="540" y="192" font-family="Space Mono" font-size="8" fill="#42f57e" class="lm-hotspot" onclick="lmHighlight('c2')">C2</text>
+          <text x="540" y="182" font-family="Space Mono" font-size="7" fill="#555" class="lm-hotspot" onclick="lmHighlight('c2')">250µF</text>
+          <!-- Output wire runs left-to-right at y=155 above everything -->
+          <line x1="522" y1="185" x2="522" y2="155" stroke="#42f57e" stroke-width="2"/>
+          <line x1="522" y1="155" x2="630" y2="155" stroke="#42f57e" stroke-width="2"/>
+
+          <!-- Zobel: R4 + C3 tap from output line, drop to GND -->
+          <line x1="580" y1="155" x2="580" y2="168" stroke="#42f57e" stroke-width="1.5"/>
+          <rect x="568" y="168" width="24" height="14" rx="2" fill="#1e1a0e" stroke="#f54242" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('zobel')"/>
+          <text x="580" y="178" text-anchor="middle" font-family="Space Mono" font-size="6" fill="#f54242" class="lm-hotspot" onclick="lmHighlight('zobel')">R4 10Ω</text>
+          <!-- C3 Zobel cap -->
+          <line x1="580" y1="182" x2="580" y2="196" stroke="#42f57e" stroke-width="1.5"/>
+          <line x1="568" y1="196" x2="592" y2="196" stroke="#42f57e" stroke-width="2" class="lm-hotspot" onclick="lmHighlight('zobel')"/>
+          <line x1="571" y1="202" x2="589" y2="202" stroke="#42f57e" stroke-width="1.5" class="lm-hotspot" onclick="lmHighlight('zobel')"/>
+          <text x="598" y="196" font-family="Space Mono" font-size="7" fill="#42f57e" class="lm-hotspot" onclick="lmHighlight('zobel')">C3</text>
+          <text x="598" y="206" font-family="Space Mono" font-size="6" fill="#555" class="lm-hotspot" onclick="lmHighlight('zobel')">47nF</text>
+          <line x1="580" y1="202" x2="580" y2="400" stroke="#888" stroke-width="1.5"/>
+          <text x="580" y="228" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#666">ZOBEL</text>
+
+          <!-- Speaker -->
+          <line x1="630" y1="155" x2="658" y2="155" stroke="#42f57e" stroke-width="2"/>
+          <ellipse cx="683" cy="155" rx="22" ry="30" fill="rgba(66,245,126,0.15)" stroke="#42f57e" stroke-width="2" class="lm-hotspot" onclick="lmHighlight('spk')"/>
+          <line x1="661" y1="140" x2="678" y2="140" stroke="#42f57e" stroke-width="2"/>
+          <line x1="661" y1="170" x2="678" y2="170" stroke="#42f57e" stroke-width="2"/>
+          <text x="683" y="159" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#42f57e" class="lm-hotspot" onclick="lmHighlight('spk')">SPK</text>
+          <text x="683" y="112" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#555" class="lm-hotspot" onclick="lmHighlight('spk')">8Ω 0.5W</text>
+          <line x1="683" y1="185" x2="683" y2="400" stroke="#888" stroke-width="2"/>
+
+          <!-- Signal flow animation dots -->
+          <circle cx="270" cy="282" r="3" fill="#42c8f5" class="signal-animate"/>
+          <circle cx="455" cy="222" r="3" fill="#42f57e" class="signal-animate" style="animation-delay:0.5s"/>
+
+        </svg>
+      </div>
+
+      <!-- Active highlight info box -->
+      <div id="lm-highlight-box" style="display:none; margin-top:1rem; padding:0.8rem 1rem; background:var(--surface2); border:1px solid var(--accent); font-family:var(--mono); font-size:0.8rem; line-height:1.6;">
+        <span id="lm-highlight-text"></span>
+      </div>
+      <p style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-top:0.75rem;">↑ Click any component on the schematic to learn what it does</p>
+    </div>
+  </div>
+
+  <!-- ③ COMPONENTS -->
+  <div class="lm-step" id="lms-components">
+    <div class="card">
+      <h3>Every Component — What It Is & Why It's Here</h3>
+      <p style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);margin-bottom:1.2rem;">Click any card to expand the explanation. These are in the order you'll place them on the board.</p>
+      <div class="lm-cards" id="lm-comp-cards"></div>
+    </div>
+  </div>
+
+  <!-- ④ BUILD ORDER -->
+  <div class="lm-step" id="lms-build">
+    <div class="card">
+      <h3>Build Order</h3>
+      <p style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);margin-bottom:1.2rem;">Always solder lowest-profile components first — they're hardest to reach once taller parts are in place. Work through this list in order.</p>
+
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <!-- Steps -->
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);">
+          <div style="font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--accent);flex-shrink:0;width:28px;">1</div>
+          <div><div style="font-weight:700;margin-bottom:0.3rem;">IC Socket (8-pin DIP)</div><div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">Solder the socket, NOT the chip. The notch on the socket marks pin 1 — match it to your layout. Soldering the chip directly risks heat damage and makes it impossible to replace if something goes wrong.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--red);">
+          <div style="font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--red);flex-shrink:0;width:28px;">2</div>
+          <div><div style="font-weight:700;margin-bottom:0.3rem;">Resistors — R1, R2, R3, R4</div><div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">Resistors have no polarity — either way round is fine. Bend the legs to fit the holes, push through, splay slightly on the back to hold in place, solder, trim. R1 and R2 are both 10kΩ (brown-black-orange). R3 is 1.2kΩ (brown-red-red). R4 is 10Ω (brown-black-black).</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--green);">
+          <div style="font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--green);flex-shrink:0;width:28px;">3</div>
+          <div><div style="font-weight:700;margin-bottom:0.3rem;">Ceramic Capacitors — C3, C4, C7</div><div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">Small disc or MLCC caps. No polarity — either way round. C3 is 47nF (marked 473). C4 and C7 are 0.1µF (marked 104). These are small and easy to place before the taller electrolytics go in.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--blue);">
+          <div style="font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--blue);flex-shrink:0;width:28px;">4</div>
+          <div><div style="font-weight:700;margin-bottom:0.3rem;">Electrolytic Capacitors — C1, C2, C5, C6</div><div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;"><span style="color:var(--red);">⚠ POLARITY MATTERS.</span> The longer leg is positive (+). The negative leg has a stripe on the body. Get these wrong and they can fail or even burst. C1 is 10µF. C2 is 250µF (positive leg toward the chip). C5 is 470µF. C6 is 100µF. Both C5 and C6 have positive legs toward +5V.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent2);">
+          <div style="font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--accent2);flex-shrink:0;width:28px;">5</div>
+          <div><div style="font-weight:700;margin-bottom:0.3rem;">Potentiometer — RV1</div><div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">The volume pot. Three pins: left pin and right pin are the ends of the resistor track, middle pin is the wiper. Middle pin connects to the LM386 input. One end pin connects to the summing node (from R1/R2), the other end pin to GND. Check your reference build before soldering.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #a742f5;">
+          <div style="font-family:var(--mono);font-size:1.2rem;font-weight:700;color:#a742f5;flex-shrink:0;width:28px;">6</div>
+          <div><div style="font-weight:700;margin-bottom:0.3rem;">3.5mm Jack & USB Cable</div><div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">Solder the jack to the board — tip is left channel, ring is right, sleeve is GND. For the USB cable, strip the outer sheath, find the red (+5V) and black (GND) wires, ignore the white and green data wires. Tin the ends before soldering to the board.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--green);">
+          <div style="font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--green);flex-shrink:0;width:28px;">7</div>
+          <div><div style="font-weight:700;margin-bottom:0.3rem;">Speaker Wires</div><div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">Solder two wires to the speaker terminals, then solder the other ends to the board output points. Speaker polarity is not critical for mono — it affects the direction the cone moves but won't damage anything if reversed.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);">
+          <div style="font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--accent);flex-shrink:0;width:28px;">8</div>
+          <div><div style="font-weight:700;margin-bottom:0.3rem;">Insert the LM386 Chip — Last</div><div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">Press the chip into the socket. The notch or dot on the chip marks pin 1 — align it with the notch on the socket. Legs may need gently straightening first. Press evenly and firmly. Do not power up until the chip is seated fully.</div></div>
+        </div>
+      </div>
+
+      <div class="lm-warn" style="margin-top:1rem;">
+        <strong>Before powering up:</strong> visually inspect every joint. Check for bridges (solder blobs connecting two pins that shouldn't be). Check electrolytic capacitor polarity. Check the chip is the right way round. A multimeter continuity check between +5V and GND should show no connection — if it beeps, you have a short somewhere.
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ TESTING -->
+  <div class="lm-step" id="lms-test">
+    <div class="card">
+      <h3>Testing Your Build</h3>
+
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <div style="padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);">
+          <div style="font-weight:700;margin-bottom:0.3rem;font-family:var(--mono);font-size:0.8rem;">① Power check — before audio</div>
+          <div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">Plug in USB. Measure voltage between pin 6 (VS) and pin 4 (GND) on the chip — you should read close to 5V. If you read 0V, check your USB wiring. If the board gets warm immediately, unplug — you likely have a short.</div>
+        </div>
+        <div style="padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--blue);">
+          <div style="font-weight:700;margin-bottom:0.3rem;font-family:var(--mono);font-size:0.8rem;">② Touch test</div>
+          <div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">With power on and volume turned up, touch the tip of the 3.5mm jack with your finger. You should hear a hum from the speaker — your body is acting as an aerial, picking up mains interference. If you hear hum, the signal path is working.</div>
+        </div>
+        <div style="padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--green);">
+          <div style="font-weight:700;margin-bottom:0.3rem;font-family:var(--mono);font-size:0.8rem;">③ Plug in a source</div>
+          <div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">Plug a phone in via the 3.5mm jack, play music, turn up the volume pot. You should hear clear audio. Rotate the pot from minimum to maximum and confirm volume changes smoothly with no crackling.</div>
+        </div>
+        <div style="padding:0.8rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent2);">
+          <div style="font-weight:700;margin-bottom:0.3rem;font-family:var(--mono);font-size:0.8rem;">④ Common faults</div>
+          <div style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);line-height:1.5;">
+            <span style="color:var(--text);">No sound at all</span> — check chip orientation, check C2 polarity, check speaker connections.<br><br>
+            <span style="color:var(--text);">Loud hiss or squeal</span> — check the Zobel network (R4 + C3), check decoupling caps C6 and C7 are in place.<br><br>
+            <span style="color:var(--text);">Very low volume</span> — check R3 and C1 (gain components between pins 1 and 8), check pot wiper is wired to pin 3.<br><br>
+            <span style="color:var(--text);">Crackling / distortion</span> — check C2 is 250µF and correctly polarised. Check supply voltage hasn't drooped — try a different USB charger.
+          </div>
+        </div>
+      </div>
+
+      <div class="lm-tip" style="margin-top:1rem;">
+        <strong>The multimeter is your best friend here.</strong> If something isn't working, don't guess — measure. Check voltages at each pin against what they should be. Continuity-check your signal path from jack tip all the way through to the speaker. Most faults in a first solder build are either a cold joint (reflow it), a bridge (wick it off), or a component in backwards (desolder and flip it).
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ⑥ BOARD LAYOUT -->
+  <div class="lm-step" id="lms-layout">
+    <div class="card">
+      <h3>Perfboard Layout</h3>
+      <p style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);margin-bottom:1rem;">
+        This is a top-down view of your perfboard showing exactly where each component goes. Toggle between the <strong style="color:var(--text)">top view</strong> (component side — what you see while placing parts) and the <strong style="color:var(--text)">bottom view</strong> (solder side — where you make the connections). Hover over any component to highlight it.
+      </p>
+
+      <div style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+        <button class="circuit-tab active" id="layout-top-btn" onclick="layoutView('top')">▲ Top — Component Side</button>
+        <button class="circuit-tab" id="layout-bot-btn" onclick="layoutView('bottom')">▼ Bottom — Solder Side</button>
+      </div>
+
+      <!-- LEGEND -->
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+        <span style="font-family:var(--mono);font-size:0.7rem;display:flex;align-items:center;gap:0.4rem;"><span style="display:inline-block;width:20px;height:3px;background:#f5a623;"></span>+5V rail</span>
+        <span style="font-family:var(--mono);font-size:0.7rem;display:flex;align-items:center;gap:0.4rem;"><span style="display:inline-block;width:20px;height:3px;background:#666;"></span>GND rail</span>
+        <span style="font-family:var(--mono);font-size:0.7rem;display:flex;align-items:center;gap:0.4rem;"><span style="display:inline-block;width:20px;height:3px;background:#42c8f5;"></span>Audio signal</span>
+        <span style="font-family:var(--mono);font-size:0.7rem;display:flex;align-items:center;gap:0.4rem;"><span style="display:inline-block;width:20px;height:3px;background:#e8f542;"></span>Volume/input</span>
+        <span style="font-family:var(--mono);font-size:0.7rem;display:flex;align-items:center;gap:0.4rem;"><span style="display:inline-block;width:20px;height:3px;background:#a742f5;"></span>Chip connections</span>
+        <span style="font-family:var(--mono);font-size:0.7rem;display:flex;align-items:center;gap:0.4rem;"><span style="display:inline-block;width:20px;height:3px;background:#42f57e;"></span>Output/speaker</span>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <canvas id="perfboard-canvas" width="900" height="560" style="display:block;max-width:100%;cursor:crosshair;border:1px solid var(--border);"></canvas>
+      </div>
+
+      <div id="layout-tooltip" style="margin-top:0.75rem;padding:0.7rem 1rem;background:var(--surface2);border:1px solid var(--border);font-family:var(--mono);font-size:0.76rem;line-height:1.5;min-height:2.5rem;color:var(--muted);">
+        Hover over a component to see its details
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Wire Link Guide</h3>
+      <p style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);margin-bottom:1rem;">On perfboard, holes in the same row/column are NOT connected — you must bridge them yourself with short wire links or by bending component legs. These are the connections to make on the solder side.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.75rem;">
+        <div class="fact" style="border-color:var(--accent)"><strong style="color:var(--accent);">+5V Rail</strong><br>Run a wire along the top row from the USB red wire pad all the way right to the VS pin (pin 6) of the chip socket. Also tap off to the + legs of C5 and C6.</div>
+        <div class="fact" style="border-color:#666"><strong style="color:#aaa;">GND Rail</strong><br>Run a wire along the bottom row from the USB black wire pad all the way right. Connect: USB −, C5 −, C6 −, C7, chip pin 4, chip pin 2, pot low end, jack sleeve, C3/R4 bottom, C2 speaker side −, speaker −.</div>
+        <div class="fact" style="border-color:var(--blue)"><strong style="color:var(--blue);">L+R to R1/R2</strong><br>Jack tip (L) → R1 input. Jack ring (R) → R2 input. Both R1 and R2 outputs meet at one node — bridge those two holes with a short wire link.</div>
+        <div class="fact" style="border-color:var(--accent2)"><strong style="color:var(--accent2);">Summing node → Pot → Pin 3</strong><br>Summing node to pot high end. Pot wiper to chip pin 3. Pot low end to GND rail. Three short wire links.</div>
+        <div class="fact" style="border-color:#a742f5"><strong style="color:#a742f5;">Gain loop: Pin 1 → C1 → R3 → Pin 8</strong><br>Chip pin 1 → C1 positive leg. C1 negative leg → R3. R3 other end → chip pin 8. These can be routed directly above the chip using bent component legs.</div>
+        <div class="fact" style="border-color:#a742f5"><strong style="color:#a742f5;">Bypass: Pin 7 → C4 → GND</strong><br>Chip pin 7 → one leg of C4. Other leg of C4 to GND rail. Short link, keep it close to the chip.</div>
+        <div class="fact" style="border-color:var(--green)"><strong style="color:var(--green);">Output: Pin 5 → C2 → Speaker+</strong><br>Chip pin 5 → C2 positive leg (polarity critical). C2 negative leg → speaker + wire. Speaker − wire → GND rail.</div>
+        <div class="fact" style="border-color:var(--green)"><strong style="color:var(--green);">Zobel: Pin 5 → R4 → C3 → GND</strong><br>Tap from the same node as pin 5. R4 in series with C3 (no polarity on C3), bottom of C3 to GND. Keeps the output stable.</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ── LM386 SECTION JS ──
+function lmStep(id, btn) {
+  document.querySelectorAll('.lm-step').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.lm-step-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('lms-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Schematic click highlights
+const lmHighlights = {
+  usb:   { color: '#f5a623', text: 'USB Power Input — Supplies 5V to the whole circuit. The red wire from the USB cable connects to the +5V rail, black wire to GND. 5V is a safe, regulated voltage perfect for the LM386 which needs between 4V and 12V.' },
+  c5:    { color: '#42f57e', text: 'C5 — 470µF Bulk Reservoir Capacitor. The first cap after the USB input. USB power supplies can be noisy — this large cap acts like a buffer tank, absorbing voltage dips and spikes before they reach the rest of the circuit. Positive leg toward +5V.' },
+  c6:    { color: '#42f57e', text: 'C6 — 100µF Decoupling Capacitor. Sits right next to the chip\'s power pin. Smooths out the supply locally — any noise the chip creates on the power rail gets absorbed here before it can feed back into the audio. Positive leg toward +5V.' },
+  c7:    { color: '#42f57e', text: 'C7 — 0.1µF Ceramic Decoupling Cap. Works alongside C6 — while C6 handles low-frequency noise, this tiny ceramic cap is better at killing high-frequency interference. Having both in parallel covers the full frequency range of possible noise.' },
+  jack:  { color: '#42c8f5', text: '3.5mm Stereo Jack — The audio input. Your phone or music player plugs in here. A stereo jack has three connections: tip (left channel), ring (right channel), and sleeve (ground). Both channels are summed to mono by R1 and R2.' },
+  r1:    { color: '#f54242', text: 'R1 — 10kΩ Left Channel Summing Resistor. The left audio channel from the jack passes through this resistor before joining the right channel. The equal resistors on each channel mix the stereo signal to mono without shorting the left and right outputs of your phone together.' },
+  r2:    { color: '#f54242', text: 'R2 — 10kΩ Right Channel Summing Resistor. Same job as R1 but for the right channel. Together R1 and R2 form a passive summing network — a simple way of combining two signals into one using Ohm\'s Law.' },
+  rv1:   { color: '#e8f542', text: 'RV1 — 10kΩ Volume Potentiometer. A variable resistor that controls how much of the audio signal reaches the chip\'s input. Turn it down toward minimum and almost no signal gets through. Turn it up and the full signal feeds the amplifier. This is the same pot you used on the breadboard this morning, doing the same job.' },
+  lm386: { color: '#a742f5', text: 'LM386 — The Amplifier Chip. Takes the tiny audio signal from your phone (millivolts) and amplifies it to a level that can drive a speaker (around 0.5W). It\'s an 8-pin IC — the notch or dot on the package marks pin 1. Always insert it into the socket last, after all soldering is complete.' },
+  c1:    { color: '#42f57e', text: 'C1 — 10µF Gain Capacitor (between pins 1 & 8). By default the LM386 has a gain of 20. Adding this cap (in series with R3) between pins 1 and 8 increases the gain to around 50 — enough to get good volume from a phone source without clipping. Without it, the output would be too quiet.' },
+  r3:    { color: '#f54242', text: 'R3 — 1.2kΩ Gain Resistor (in series with C1). Works with C1 to set the gain. A lower value here means more gain; higher means less. 1.2kΩ gives a comfortable middle-ground gain of ~50 — loud enough for a room, not so loud it distorts on typical phone output levels.' },
+  c4:    { color: '#42f57e', text: 'C4 — 0.1µF Bypass Capacitor (pin 7). Pin 7 is the internal voltage reference bypass pin. This cap stabilises that internal reference voltage, which reduces noise in the output. It\'s a small cap but without it the amp can produce a constant background hiss.' },
+  c2:    { color: '#42f57e', text: 'C2 — 250µF Output Coupling Capacitor. Sits between the chip output and the speaker. Its job is to block DC — the chip\'s output pin sits at about 2.5V DC at idle, and sending that DC through your speaker would waste power and could damage it. The cap only lets the AC audio signal through. Positive leg faces the chip.' },
+  zobel: { color: '#42f57e', text: 'Zobel Network — R4 (10Ω) + C3 (47nF) in series, from output to GND. A speaker\'s impedance rises at high frequencies because its coil is an inductor. This can confuse the amplifier\'s feedback and cause oscillation (squealing). The Zobel network gives high-frequency energy a controlled path to ground, keeping the load the chip "sees" stable across all frequencies.' },
+  spk:   { color: '#42f57e', text: 'Speaker — 8Ω 0.5W. Converts the amplified electrical signal back into sound. The LM386 at 5V can deliver roughly 300–400mW into 8Ω, comfortably within the speaker\'s 0.5W rating. The coupling cap C2 ensures no DC reaches it.' }
+};
+
+function lmHighlight(id) {
+  const info = lmHighlights[id];
+  if (!info) return;
+  const box = document.getElementById('lm-highlight-box');
+  const txt = document.getElementById('lm-highlight-text');
+  box.style.display = 'block';
+  box.style.borderColor = info.color;
+  txt.style.color = info.color;
+  txt.textContent = info.text;
+}
+
+// Component cards data
+const lmComponents = [
+  { num:'IC1', name:'LM386 + 8-pin socket', value:'The amplifier chip', color:'#a742f5',
+    body:'The star of the show. An integrated circuit containing a complete audio amplifier in an 8-pin package. You learned about ICs with the 555 timer — the LM386 works on the same principle: many transistors, resistors, and capacitors all fabricated onto a tiny slice of silicon. Always solder the socket first, then press the chip in last.',
+    tag:'Amplifier IC' },
+  { num:'R1', name:'Left summing resistor', value:'10kΩ (brown-black-orange)', color:'#f54242',
+    body:'Part of the stereo-to-mono mixing network. Audio from the left channel of the jack passes through this resistor before joining the right channel. The equal value on both channels ensures left and right mix evenly, and prevents the outputs of your phone from being shorted together.',
+    tag:'Summing network' },
+  { num:'R2', name:'Right summing resistor', value:'10kΩ (brown-black-orange)', color:'#f54242',
+    body:'Identical job to R1 but for the right audio channel. Together R1 and R2 are a passive mixer — two audio signals combining through two equal resistors into one output. Simple, effective, and nothing more than Ohm\'s Law at work.',
+    tag:'Summing network' },
+  { num:'R3', name:'Gain resistor', value:'1.2kΩ (brown-red-red)', color:'#f54242',
+    body:'In series with C1 between pins 1 and 8 of the LM386, this sets the amplifier\'s gain to around 50. Without anything between these pins, gain defaults to 20 (quiet). A cap alone would push it to 200 (too loud and distorted). 1.2kΩ hits a useful middle ground.',
+    tag:'Gain control' },
+  { num:'R4', name:'Zobel resistor', value:'10Ω (brown-black-black)', color:'#f54242',
+    body:'Part of the Zobel network at the output. In series with C3, it sits between the output and ground. Prevents the amplifier from becoming unstable at high frequencies due to the speaker\'s inductive characteristics. Without it you risk squealing or oscillation.',
+    tag:'Output stability' },
+  { num:'RV1', name:'Volume potentiometer', value:'10kΩ linear', color:'#e8f542',
+    body:'The same component you used on the breadboard this morning. Here it controls how much of the summed audio signal reaches the chip\'s input. The wiper (middle pin) connects to pin 3 of the LM386. One end goes to the signal, one end to ground — turning the knob moves the wiper between full signal and silence.',
+    tag:'Volume control' },
+  { num:'C1', name:'Gain capacitor', value:'10µF electrolytic ⚠ polarised', color:'#42f57e',
+    body:'Connects between pins 1 and 8 of the LM386, in series with R3. Raises the gain from the default of 20 to around 50. As a capacitor it also acts as a high-pass filter on the gain path — low frequencies see less gain boost than high frequencies, which actually improves audio quality. Positive leg toward pin 8.',
+    tag:'Gain control' },
+  { num:'C2', name:'Output coupling cap', value:'250µF electrolytic ⚠ polarised', color:'#42f57e',
+    body:'Sits between the chip\'s output pin and the speaker. Blocks DC while passing AC audio. The chip holds its output at ~2.5V DC when idle — this cap stops that from reaching the speaker coil, which would waste power and potentially damage the driver over time. Positive leg faces the chip (pin 5 side).',
+    tag:'Speaker protection' },
+  { num:'C3', name:'Zobel capacitor', value:'47nF ceramic (marked 473)', color:'#42f57e',
+    body:'The capacitor half of the Zobel network, in series with R4. At low audio frequencies its impedance is high, so it has no effect. At high frequencies its impedance drops, giving high-frequency energy a low-impedance path to ground. This keeps the load stable from the chip\'s perspective and prevents oscillation.',
+    tag:'Output stability' },
+  { num:'C4', name:'Bypass capacitor', value:'0.1µF ceramic (marked 104)', color:'#42f57e',
+    body:'Connected to pin 7 (bypass pin) of the LM386. This pin connects to an internal voltage reference inside the chip. The cap stabilises that reference, reducing noise in the output. A small component with a quiet but important job — without it you\'ll often hear background hiss.',
+    tag:'Noise reduction' },
+  { num:'C5', name:'Bulk reservoir cap', value:'470µF electrolytic ⚠ polarised', color:'#42f57e',
+    body:'The first component after the USB power input. USB chargers can be electrically noisy. This large capacitor acts like a buffer reservoir — it stores charge and releases it when the supply dips, smoothing out variations before they reach the sensitive audio circuit downstream. Positive leg toward +5V.',
+    tag:'Power filtering' },
+  { num:'C6', name:'Supply decoupling cap', value:'100µF electrolytic ⚠ polarised', color:'#42f57e',
+    body:'Sits close to the chip\'s power pin. Provides a local reservoir of charge for the chip itself. When the chip draws a sudden burst of current (on loud audio peaks), this cap supplies it instantly rather than letting the supply rail sag. Works together with C7.',
+    tag:'Power filtering' },
+  { num:'C7', name:'HF decoupling cap', value:'0.1µF ceramic (marked 104)', color:'#42f57e',
+    body:'Ceramic caps respond faster than electrolytics to high-frequency noise. C7 in parallel with C6 means you have both covered — C6 handles slow supply variations, C7 handles fast ones. Together they keep the chip\'s power supply as clean as possible across the full frequency range.',
+    tag:'Power filtering' },
+];
+
+function buildLMCards() {
+  const grid = document.getElementById('lm-comp-cards');
+  if (!grid) return;
+  lmComponents.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'lm-card';
+    div.style.borderLeftColor = c.color;
+    div.innerHTML = `
+      <div class="lm-card-header">
+        <span class="lm-card-num" style="color:${c.color}">${c.num}</span>
+        <span class="lm-card-name">${c.name}</span>
+      </div>
+      <div class="lm-card-value">${c.value}</div>
+      <div class="lm-card-body">${c.body}<br><span class="lm-card-tag">${c.tag}</span></div>`;
+    div.onclick = () => {
+      const wasActive = div.classList.contains('active');
+      document.querySelectorAll('.lm-card').forEach(d => d.classList.remove('active'));
+      if (!wasActive) div.classList.add('active');
+    };
+    grid.appendChild(div);
+  });
+}
+
+buildLMCards();
+
+// ── PERFBOARD LAYOUT ──
+const PB = {
+  cols: 30, rows: 18,
+  cellW: 30, cellH: 30,
+  padX: 10, padY: 10,
+  holeR: 3.5, padR: 7,
+  currentView: 'top'
+};
+
+// Component definitions — col/row are 0-indexed grid coords
+// For DIP chips, define top-left pin position + orientation
+const pbComponents = {
+  // LM386 IC socket — 8 pins, 2 rows of 4, cols 13-16, rows 7-10
+  // Pin 1 = col13,row7 ... pin4 = col13,row10; pin5=col16,row10 ... pin8=col16,row7
+  ic: {
+    label:'LM386 Socket', color:'#a742f5',
+    pins: [
+      {c:13,r:7,name:'Pin 1 (GAIN−)'}, {c:13,r:8,name:'Pin 2 (IN−)'},
+      {c:13,r:9,name:'Pin 3 (IN+)'}, {c:13,r:10,name:'Pin 4 (GND)'},
+      {c:16,r:10,name:'Pin 5 (OUT)'}, {c:16,r:9,name:'Pin 6 (VS +5V)'},
+      {c:16,r:8,name:'Pin 7 (BYPASS)'}, {c:16,r:7,name:'Pin 8 (GAIN+)'}
+    ],
+    desc:'The LM386 amplifier chip. Pin 1 is top-left (notch/dot marker). Solder the socket first, insert the chip last.'
+  },
+  // USB power input — far left
+  usb: {
+    label:'USB Power In', color:'#f5a623',
+    pins:[{c:1,r:3,name:'USB +5V (red wire)'},{c:1,r:14,name:'USB GND (black wire)'}],
+    desc:'Solder points for the USB cable pigtail. Red wire = +5V, black wire = GND. Ignore white/green data wires.'
+  },
+  // C5 470µF bulk cap, col3 rows 3-6
+  c5: {
+    label:'C5 — 470µF (bulk)', color:'#42f57e',
+    pins:[{c:3,r:3,name:'C5 + (to +5V rail)'},{c:3,r:6,name:'C5 − (to GND rail)'}],
+    desc:'470µF electrolytic. + leg (longer) toward the top +5V rail. Keeps USB power supply noise away from the circuit.'
+  },
+  // C6 100µF decoupling, col5 rows 3-6
+  c6: {
+    label:'C6 — 100µF (decoupling)', color:'#42f57e',
+    pins:[{c:5,r:3,name:'C6 + (to +5V rail)'},{c:5,r:6,name:'C6 − (to GND rail)'}],
+    desc:'100µF electrolytic. + leg toward +5V. Local power reservoir for the chip — sits close to the power rail tap.'
+  },
+  // C7 0.1µF ceramic, col7 rows 3-4
+  c7: {
+    label:'C7 — 0.1µF ceramic (decoupling)', color:'#42f57e',
+    pins:[{c:7,r:3,name:'C7 leg 1 (to +5V)'},{c:7,r:5,name:'C7 leg 2 (to GND)'}],
+    desc:'0.1µF ceramic. No polarity — either way round. Handles high-frequency noise on the supply rail. Place close to the chip.'
+  },
+  // 3.5mm jack — cols 1-3, rows 9-13
+  jack: {
+    label:'3.5mm Stereo Jack', color:'#42c8f5',
+    pins:[
+      {c:2,r:9,name:'Jack TIP — Left channel'},{c:2,r:11,name:'Jack RING — Right channel'},
+      {c:2,r:13,name:'Jack SLEEVE — GND'}
+    ],
+    desc:'Panel-mount stereo jack. Tip = left audio, Ring = right audio, Sleeve = ground. Mount at the edge of the board for easy access.'
+  },
+  // R1 10k summing left — cols 7-9 row 9
+  r1: {
+    label:'R1 — 10kΩ (L summing)', color:'#f54242',
+    pins:[{c:7,r:9,name:'R1 in (from jack tip/L)'},{c:9,r:9,name:'R1 out (to summing node)'}],
+    desc:'10kΩ (brown-black-orange). Left audio channel summing resistor. Connects jack tip to the summing node.'
+  },
+  // R2 10k summing right — cols 7-9 row 11
+  r2: {
+    label:'R2 — 10kΩ (R summing)', color:'#f54242',
+    pins:[{c:7,r:11,name:'R2 in (from jack ring/R)'},{c:9,r:11,name:'R2 out (to summing node)'}],
+    desc:'10kΩ (brown-black-orange). Right audio channel summing resistor. Connects jack ring to the summing node.'
+  },
+  // Volume pot RV1 — cols 10-11 rows 9-12 (3 pins)
+  rv1: {
+    label:'RV1 — 10kΩ Volume Pot', color:'#e8f542',
+    pins:[
+      {c:10,r:9,name:'Pot high end (summing node)'},{c:10,r:11,name:'Pot wiper → chip pin 3'},
+      {c:10,r:13,name:'Pot low end → GND'}
+    ],
+    desc:'10kΩ potentiometer. High end receives the summed mono signal, wiper goes to chip pin 3 (IN+), low end to GND. Turning it controls volume.'
+  },
+  // C1 10µF gain cap — cols 13-14, row 5 (above chip, between pins 1 and 8)
+  c1: {
+    label:'C1 — 10µF (gain cap)', color:'#42f57e',
+    pins:[{c:13,r:5,name:'C1 + (toward pin 1)'},{c:14,r:5,name:'C1 − (toward R3)'}],
+    desc:'10µF electrolytic. + leg toward chip pin 1. Part of the gain-setting network between pins 1 and 8. Sets amplifier gain to ~50.'
+  },
+  // R3 1.2k gain resistor — cols 15-16, row 5
+  r3: {
+    label:'R3 — 1.2kΩ (gain)', color:'#f54242',
+    pins:[{c:15,r:5,name:'R3 in (from C1 −)'},{c:16,r:5,name:'R3 out (to pin 8)'}],
+    desc:'1.2kΩ (brown-red-red). In series with C1 between chip pins 1 and 8. Fine-tunes the gain — without it gain would be 200 (too loud).'
+  },
+  // C4 0.1µF bypass — cols 18-19, row 8
+  c4: {
+    label:'C4 — 0.1µF (bypass pin 7)', color:'#42f57e',
+    pins:[{c:18,r:8,name:'C4 leg 1 (to pin 7)'},{c:18,r:10,name:'C4 leg 2 (to GND)'}],
+    desc:'0.1µF ceramic. No polarity. Connects chip pin 7 to GND. Stabilises the internal voltage reference — reduces background hiss.'
+  },
+  // C2 250µF output coupling — cols 19-20, rows 9-13
+  c2: {
+    label:'C2 — 250µF (output coupling)', color:'#42f57e',
+    pins:[{c:20,r:9,name:'C2 + (from pin 5 output)'},{c:20,r:13,name:'C2 − (to speaker +)'}],
+    desc:'250µF electrolytic. + leg toward chip pin 5. Blocks DC from reaching the speaker while passing audio. Polarity critical.'
+  },
+  // R4 10Ω Zobel resistor — cols 22-23, row 9
+  r4: {
+    label:'R4 — 10Ω (Zobel)', color:'#f54242',
+    pins:[{c:22,r:9,name:'R4 in (from output node)'},{c:24,r:9,name:'R4 out (to C3)'}],
+    desc:'10Ω (brown-black-black). First half of the Zobel network. In series with C3 from the output to GND. Prevents high-frequency oscillation.'
+  },
+  // C3 47nF Zobel cap — col24, rows 9-13
+  c3: {
+    label:'C3 — 47nF (Zobel cap)', color:'#42f57e',
+    pins:[{c:24,r:11,name:'C3 leg 1 (from R4)'},{c:24,r:13,name:'C3 leg 2 (to GND)'}],
+    desc:'47nF ceramic (marked 473). No polarity. Second half of Zobel network. With R4, stabilises the output at high frequencies.'
+  },
+  // Speaker output — col 27
+  spk: {
+    label:'Speaker Output Wires', color:'#42f57e',
+    pins:[{c:27,r:9,name:'Speaker + wire'},{c:27,r:14,name:'Speaker − wire (GND)'}],
+    desc:'Solder two wires here, then connect to your 8Ω speaker terminals. Speaker polarity not critical for mono but be consistent.'
+  }
+};
+
+// Wire/trace definitions for both views
+// Each trace: array of {c,r} points, color, label, view ('top'|'bottom'|'both')
+const pbTraces = [
+  // +5V rail — top row
+  { pts:[{c:1,r:1},{c:27,r:1}], color:'#f5a623', label:'+5V rail', view:'both', w:2.5 },
+  // GND rail — bottom row
+  { pts:[{c:1,r:16},{c:27,r:16}], color:'#666', label:'GND rail', view:'both', w:2.5 },
+
+  // USB + to rail
+  { pts:[{c:1,r:3},{c:1,r:1}], color:'#f5a623', label:'USB +5V to rail', view:'bottom', w:1.5 },
+  // USB GND to rail
+  { pts:[{c:1,r:14},{c:1,r:16}], color:'#666', label:'USB GND to rail', view:'bottom', w:1.5 },
+
+  // C5 to rails
+  { pts:[{c:3,r:3},{c:3,r:1}], color:'#f5a623', label:'C5+ to +5V', view:'bottom', w:1.5 },
+  { pts:[{c:3,r:6},{c:3,r:16}], color:'#666', label:'C5− to GND', view:'bottom', w:1.5 },
+  // C6 to rails
+  { pts:[{c:5,r:3},{c:5,r:1}], color:'#f5a623', label:'C6+ to +5V', view:'bottom', w:1.5 },
+  { pts:[{c:5,r:6},{c:5,r:16}], color:'#666', label:'C6− to GND', view:'bottom', w:1.5 },
+  // C7 to rails
+  { pts:[{c:7,r:3},{c:7,r:1}], color:'#f5a623', label:'C7 to +5V', view:'bottom', w:1.5 },
+  { pts:[{c:7,r:5},{c:7,r:16}], color:'#666', label:'C7 to GND', view:'bottom', w:1.5 },
+
+  // Jack GND to GND rail
+  { pts:[{c:2,r:13},{c:2,r:16}], color:'#666', label:'Jack GND to rail', view:'bottom', w:1.5 },
+
+  // L channel jack tip → R1
+  { pts:[{c:2,r:9},{c:7,r:9}], color:'#42c8f5', label:'Left channel: jack tip → R1', view:'bottom', w:1.5 },
+  // R channel jack ring → R2
+  { pts:[{c:2,r:11},{c:7,r:11}], color:'#42c8f5', label:'Right channel: jack ring → R2', view:'bottom', w:1.5 },
+
+  // R1 out → summing node (col10 row9)
+  { pts:[{c:9,r:9},{c:10,r:9}], color:'#42c8f5', label:'R1 out → summing node', view:'bottom', w:1.5 },
+  // R2 out → summing node (col10 row11 bridged to row9)
+  { pts:[{c:9,r:11},{c:10,r:11},{c:10,r:9}], color:'#42c8f5', label:'R2 out → summing node', view:'bottom', w:1.5 },
+
+  // Pot: summing node = pot high end already at c10r9
+  // Pot wiper (c10r11) → chip pin 3 (c13r9)
+  { pts:[{c:10,r:11},{c:13,r:11},{c:13,r:9}], color:'#e8f542', label:'Pot wiper → chip pin 3 (IN+)', view:'bottom', w:1.5 },
+  // Pot low end (c10r13) → GND
+  { pts:[{c:10,r:13},{c:10,r:16}], color:'#666', label:'Pot low end → GND', view:'bottom', w:1.5 },
+
+  // Chip pin 2 (IN−) → GND
+  { pts:[{c:13,r:8},{c:12,r:8},{c:12,r:16}], color:'#666', label:'Pin 2 (IN−) to GND', view:'bottom', w:1.5 },
+  // Chip pin 4 (GND) → GND rail
+  { pts:[{c:13,r:10},{c:13,r:16}], color:'#666', label:'Pin 4 (GND) to GND rail', view:'bottom', w:1.5 },
+  // Chip pin 6 (VS) → +5V rail
+  { pts:[{c:16,r:9},{c:17,r:9},{c:17,r:1}], color:'#f5a623', label:'Pin 6 (VS) to +5V rail', view:'bottom', w:1.5 },
+
+  // Gain loop: pin 1 → C1+ (c13r7 → c13r5)
+  { pts:[{c:13,r:7},{c:13,r:5}], color:'#a742f5', label:'Pin 1 → C1+ (gain loop)', view:'bottom', w:1.5 },
+  // C1− → R3 (c14r5 → c15r5) already adjacent
+  { pts:[{c:14,r:5},{c:15,r:5}], color:'#a742f5', label:'C1− → R3 link', view:'bottom', w:1.5 },
+  // R3 out → pin 8 (c16r5 → c16r7)
+  { pts:[{c:16,r:5},{c:16,r:7}], color:'#a742f5', label:'R3 out → Pin 8 (gain loop)', view:'bottom', w:1.5 },
+
+  // Pin 7 bypass → C4 → GND
+  { pts:[{c:16,r:8},{c:18,r:8}], color:'#a742f5', label:'Pin 7 → C4 (bypass)', view:'bottom', w:1.5 },
+  { pts:[{c:18,r:10},{c:18,r:16}], color:'#666', label:'C4 → GND', view:'bottom', w:1.5 },
+
+  // Pin 5 (OUT) → C2+ and Zobel tap
+  { pts:[{c:16,r:10},{c:20,r:10},{c:20,r:9}], color:'#42f57e', label:'Pin 5 (OUT) → C2 + Zobel node', view:'bottom', w:2 },
+  // C2− → speaker+
+  { pts:[{c:20,r:13},{c:27,r:13},{c:27,r:9}], color:'#42f57e', label:'C2 − → speaker +', view:'bottom', w:1.5 },
+  // Speaker − → GND
+  { pts:[{c:27,r:14},{c:27,r:16}], color:'#666', label:'Speaker − to GND', view:'bottom', w:1.5 },
+
+  // Zobel: output node → R4 → C3 → GND
+  { pts:[{c:20,r:10},{c:22,r:10},{c:22,r:9}], color:'#42f57e', label:'Output → R4 (Zobel)', view:'bottom', w:1.5 },
+  { pts:[{c:24,r:9},{c:24,r:11}], color:'#42f57e', label:'R4 → C3 (Zobel)', view:'bottom', w:1.5 },
+  { pts:[{c:24,r:13},{c:24,r:16}], color:'#666', label:'C3 → GND (Zobel)', view:'bottom', w:1.5 },
+];
+
+function layoutView(view) {
+  PB.currentView = view;
+  document.getElementById('layout-top-btn').classList.toggle('active', view === 'top');
+  document.getElementById('layout-bot-btn').classList.toggle('active', view === 'bottom');
+  drawPerfboard();
+}
+
+function gridX(c, mirror) {
+  const x = PB.padX + c * PB.cellW + PB.cellW / 2;
+  if (mirror) {
+    const totalW = PB.padX * 2 + PB.cols * PB.cellW;
+    return totalW - x;
+  }
+  return x;
+}
+function gridY(r) { return PB.padY + r * PB.cellH + PB.cellH / 2; }
+function gx(c) { return gridX(c, PB.currentView === 'bottom'); }
+
+function drawPerfboard() {
+  const canvas = document.getElementById('perfboard-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const isTop = PB.currentView === 'top';
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Board background
+  ctx.fillStyle = isTop ? '#1a2a1a' : '#1a1a2a';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid dots / holes
+  for (let r = 0; r < PB.rows; r++) {
+    for (let c = 0; c < PB.cols; c++) {
+      const x = gx(c), y = gridY(r);
+      // Pad ring
+      ctx.beginPath();
+      ctx.arc(x, y, PB.padR, 0, Math.PI * 2);
+      ctx.fillStyle = isTop ? '#2a3a2a' : '#2a2a3a';
+      ctx.fill();
+      // Hole
+      ctx.beginPath();
+      ctx.arc(x, y, PB.holeR, 0, Math.PI * 2);
+      ctx.fillStyle = '#0a0a0a';
+      ctx.fill();
+    }
+  }
+
+  // Row/col labels
+  ctx.font = '8px "Space Mono", monospace';
+  ctx.fillStyle = '#333';
+  ctx.textAlign = 'center';
+  for (let c = 0; c < PB.cols; c++) {
+    ctx.fillText(c, gx(c), PB.padY - 2);
+  }
+  ctx.textAlign = 'right';
+  for (let r = 0; r < PB.rows; r++) {
+    ctx.fillText(r, PB.padX - 2, gridY(r) + 3);
+  }
+
+  // Draw traces (bottom view only shows solder traces, top shows layout only)
+  pbTraces.forEach(trace => {
+    if (trace.view === 'top') return; // no top-only traces currently
+    if (isTop && trace.view === 'bottom') return;
+
+    ctx.beginPath();
+    ctx.strokeStyle = trace.color;
+    ctx.lineWidth = trace.w || 1.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalAlpha = 0.75;
+    const pts = isTop ? [...trace.pts].reverse() : trace.pts;
+    pts.forEach((pt, i) => {
+      const x = gx(pt.c), y = gridY(pt.r);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  });
+
+  // Draw component bodies
+  Object.entries(pbComponents).forEach(([key, comp]) => {
+    drawComponent(ctx, key, comp, isTop);
+  });
+
+  // IC socket outline
+  drawICSocket(ctx, isTop);
+}
+
+function drawICSocket(ctx, isTop) {
+  // Socket body spanning pin1(c13,r7) to pin5(c16,r10)
+  const x1 = gx(12.5), y1 = gridY(6.5);
+  const x2 = gx(16.5), y2 = gridY(10.5);
+  ctx.strokeStyle = '#a742f5';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4, 2]);
+  // ensure correct rect regardless of mirror
+  ctx.strokeRect(Math.min(x1,x2), y1, Math.abs(x2 - x1), y2 - y1);
+  ctx.setLineDash([]);
+
+  // Notch indicator — top centre
+  const cx = (x1 + x2) / 2;
+  ctx.beginPath();
+  ctx.arc(cx, y1, 5, 0, Math.PI, false);
+  ctx.stroke();
+
+  // Pin 1 dot — top-left in top view, top-right in bottom view (mirrored)
+  const pin1x = isTop ? gx(13) : gx(16);
+  ctx.beginPath();
+  ctx.arc(pin1x, gridY(7), 4, 0, Math.PI * 2);
+  ctx.fillStyle = '#a742f5';
+  ctx.globalAlpha = 0.5;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Label
+  ctx.font = 'bold 9px "Space Mono", monospace';
+  ctx.fillStyle = '#a742f5';
+  ctx.textAlign = 'center';
+  ctx.fillText('LM386', (x1 + x2) / 2, gridY(8.5));
+  ctx.font = '7px "Space Mono", monospace';
+  ctx.fillStyle = '#666';
+  ctx.fillText('pin 1 ●', pin1x, gridY(7) - 9);
+}
+
+function drawComponent(ctx, key, comp, isTop) {
+  comp.pins.forEach(pin => {
+    const x = gx(pin.c), y = gridY(pin.r);
+    // Filled pad
+    ctx.beginPath();
+    ctx.arc(x, y, PB.padR + 1.5, 0, Math.PI * 2);
+    ctx.fillStyle = comp.color;
+    ctx.globalAlpha = 0.6;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    // Hole re-draw on top
+    ctx.beginPath();
+    ctx.arc(x, y, PB.holeR, 0, Math.PI * 2);
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fill();
+  });
+
+  // Draw component body between first and last pin
+  if (comp.pins.length >= 2) {
+    const p1 = comp.pins[0], p2 = comp.pins[comp.pins.length - 1];
+    const x1 = gx(p1.c), y1 = gridY(p1.r);
+    const x2 = gx(p2.c), y2 = gridY(p2.r);
+
+    if (key === 'ic') return; // handled separately
+
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = comp.color;
+    ctx.lineWidth = key.startsWith('c') ? 4 : 3;
+    ctx.globalAlpha = 0.5;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Label at midpoint
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    ctx.font = 'bold 8px "Space Mono", monospace';
+    ctx.fillStyle = comp.color;
+    ctx.textAlign = 'center';
+    ctx.fillText(key.toUpperCase(), mx, my - 8);
+  }
+}
+
+// Hover detection
+function initPerfboardHover() {
+  const canvas = document.getElementById('perfboard-canvas');
+  if (!canvas) return;
+
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const mx = (e.clientX - rect.left) * scaleX;
+    const my = (e.clientY - rect.top) * scaleY;
+
+    let found = null;
+    let foundPin = null;
+
+    Object.entries(pbComponents).forEach(([key, comp]) => {
+      comp.pins.forEach(pin => {
+        const px = gx(pin.c), py = gridY(pin.r);
+        const dist = Math.sqrt((mx - px) ** 2 + (my - py) ** 2);
+        if (dist < PB.cellW * 0.6) {
+          found = comp;
+          foundPin = pin;
+        }
+      });
+    });
+
+    // Check trace hover
+    if (!found) {
+      pbTraces.forEach(trace => {
+        if (PB.currentView === 'top' && trace.view === 'bottom') return;
+        for (let i = 0; i < trace.pts.length - 1; i++) {
+          const x1 = gx(trace.pts[i].c), y1 = gridY(trace.pts[i].r);
+          const x2 = gx(trace.pts[i+1].c), y2 = gridY(trace.pts[i+1].r);
+          const dist = pointToSegDist(mx, my, x1, y1, x2, y2);
+          if (dist < 8) {
+            found = { label: trace.label, desc: trace.label, color: trace.color };
+            foundPin = null;
+          }
+        }
+      });
+    }
+
+    const tooltip = document.getElementById('layout-tooltip');
+    if (found) {
+      tooltip.style.borderColor = found.color;
+      tooltip.style.color = found.color;
+      tooltip.textContent = foundPin
+        ? `${found.label} — ${foundPin.name}: ${found.desc}`
+        : found.desc || found.label;
+    } else {
+      tooltip.style.borderColor = 'var(--border)';
+      tooltip.style.color = 'var(--muted)';
+      tooltip.textContent = 'Hover over a component to see its details';
+    }
+  });
+}
+
+function pointToSegDist(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+  const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+
+// Init layout when tab is first opened
+let layoutInitialised = false;
+const origLmStep = lmStep;
+function lmStep(id, btn) {
+  document.querySelectorAll('.lm-step').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.lm-step-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('lms-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'layout' && !layoutInitialised) {
+    layoutInitialised = true;
+    setTimeout(() => { drawPerfboard(); initPerfboardHover(); }, 50);
+  }
+}
+</script>
+<!-- ────────────────── BREADBOARD CIRCUITS ────────────────── -->
+<section id="s-breadboard" class="section">
+  <div class="section-title">Breadboard Circuits</div>
+  <div class="section-sub">// FOUR STEPS — ONE EVOLVING BUILD — CLICK EACH STEP TO EXPAND</div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <p style="font-family:var(--mono);font-size:0.8rem;line-height:1.7;color:var(--muted);">
+      Each circuit below <strong style="color:var(--text)">builds on the last</strong> — don't dismantle, just add. By step 4 you have a light-sensitive circuit with a real sensor, a visual readout, and a switch. Clip your component voltmeter across key parts as you go and watch the readings change.
+    </p>
+  </div>
+
+  <!-- Step tabs -->
+  <div class="circuit-tabs" style="flex-wrap:wrap;gap:0.5rem;">
+    <button class="circuit-tab active" id="bb-tab-1" onclick="bbStep(1)">① LED + Resistor</button>
+    <button class="circuit-tab" id="bb-tab-2" onclick="bbStep(2)">② Add Potentiometer</button>
+    <button class="circuit-tab" id="bb-tab-3" onclick="bbStep(3)">③ Button → Switch</button>
+    <button class="circuit-tab" id="bb-tab-4" onclick="bbStep(4)">④ LDR Light Sensor</button>
+  </div>
+
+  <!-- ── STEP 1: LED + RESISTOR ── -->
+  <div id="bb-1" class="bb-step">
+    <div class="card">
+      <h3 style="color:var(--accent)">Step 1 — LED + Resistor</h3>
+      <p style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;">
+        The most fundamental circuit. Current flows from the battery, through the resistor (which limits how much flows), through the LED (which converts that current to light), and back to ground. Without the resistor the LED would draw too much current and burn out instantly.<br><br>
+        <strong style="color:var(--accent2)">Calculate the resistor first:</strong> Battery = 9V. LED needs ~2V. Remaining voltage = 7V. Target current = 20mA (0.02A). R = V ÷ I = 7 ÷ 0.02 = <strong style="color:var(--accent)">350Ω → use 390Ω</strong> (next standard value up).
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;">
+        <div style="flex:1;min-width:280px;">
+          <p style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.05em;">SCHEMATIC</p>
+          <svg viewBox="0 0 340 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;">
+            <!-- Battery -->
+            <rect x="10" y="70" width="28" height="60" rx="3" fill="#1a1a1a" stroke="#f5a623" stroke-width="1.5"/>
+            <text x="24" y="98" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f5a623">9V</text>
+            <text x="24" y="109" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#666">BAT</text>
+            <!-- + wire up -->
+            <line x1="24" y1="70" x2="24" y2="40" stroke="#f5a623" stroke-width="2"/>
+            <line x1="24" y1="40" x2="100" y2="40" stroke="#f5a623" stroke-width="2"/>
+            <!-- Resistor -->
+            <line x1="100" y1="40" x2="115" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+            <polyline points="115,40 119,28 124,52 129,28 134,52 139,28 144,40" stroke="#f54242" stroke-width="2" fill="none"/>
+            <line x1="144" y1="40" x2="165" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+            <text x="129" y="20" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f54242">390Ω</text>
+            <!-- LED -->
+            <polygon points="165,28 165,52 187,40" fill="rgba(66,200,245,0.25)" stroke="#42c8f5" stroke-width="1.5"/>
+            <line x1="187" y1="28" x2="187" y2="52" stroke="#42c8f5" stroke-width="2"/>
+            <!-- Light rays -->
+            <line x1="193" y1="30" x2="204" y2="22" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/>
+            <line x1="193" y1="38" x2="204" y2="30" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/>
+            <text x="176" y="20" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#42c8f5">LED</text>
+            <!-- Right wire down -->
+            <line x1="187" y1="40" x2="310" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+            <line x1="310" y1="40" x2="310" y2="160" stroke="#e8e8e8" stroke-width="2"/>
+            <!-- Bottom wire -->
+            <line x1="24" y1="130" x2="24" y2="160" stroke="#888" stroke-width="2"/>
+            <line x1="24" y1="160" x2="310" y2="160" stroke="#888" stroke-width="2"/>
+            <!-- Ground symbol -->
+            <line x1="167" y1="160" x2="167" y2="175" stroke="#888" stroke-width="2"/>
+            <line x1="155" y1="175" x2="179" y2="175" stroke="#888" stroke-width="2"/>
+            <line x1="159" y1="181" x2="175" y2="181" stroke="#888" stroke-width="1.5"/>
+            <line x1="163" y1="187" x2="171" y2="187" stroke="#888" stroke-width="1"/>
+            <!-- Voltmeter annotation -->
+            <rect x="220" y="30" width="50" height="20" rx="2" fill="rgba(232,245,66,0.1)" stroke="#e8f542" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="245" y="44" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#e8f542">V: ~2V</text>
+            <text x="245" y="25" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#666">clip here</text>
+          </svg>
+        </div>
+
+        <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:0.6rem;">
+          <div class="fact" style="border-color:var(--accent)"><strong style="color:var(--accent)">What to build</strong><br>+ terminal → 390Ω resistor → LED anode (long leg) → LED cathode (short leg) → GND</div>
+          <div class="fact" style="border-color:var(--blue)"><strong style="color:var(--blue)">Voltmeter exercise</strong><br>Clip across the LED: reads ~2V. Clip across the resistor: reads ~7V. Add them: 9V. That's Kirchhoff's Voltage Law — voltage around a loop always sums to zero.</div>
+          <div class="fact" style="border-color:var(--red)"><strong style="color:var(--red)">Common mistake</strong><br>LED in backwards — it just won't light. Flip it. No damage done at these current levels.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 2: ADD POT ── -->
+  <div id="bb-2" class="bb-step" style="display:none;">
+    <div class="card">
+      <h3 style="color:var(--accent2)">Step 2 — Add a Potentiometer</h3>
+      <p style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;">
+        Replace the fixed 390Ω resistor with a 10kΩ potentiometer. The pot is a variable resistor — turn the knob and resistance changes from near 0Ω to 10kΩ, changing the current and therefore the brightness. Keep a small fixed resistor (100Ω minimum) in series to protect the LED at minimum resistance.
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;">
+        <div style="flex:1;min-width:280px;">
+          <p style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.05em;">SCHEMATIC</p>
+          <svg viewBox="0 0 380 210" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px;">
+            <!-- Battery -->
+            <rect x="10" y="70" width="28" height="60" rx="3" fill="#1a1a1a" stroke="#f5a623" stroke-width="1.5"/>
+            <text x="24" y="98" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f5a623">9V</text>
+            <!-- + wire -->
+            <line x1="24" y1="70" x2="24" y2="40" stroke="#f5a623" stroke-width="2"/>
+            <line x1="24" y1="40" x2="80" y2="40" stroke="#f5a623" stroke-width="2"/>
+            <!-- Safety resistor 100Ω -->
+            <polyline points="80,40 84,28 89,52 94,28 99,52 104,28 109,40" stroke="#f54242" stroke-width="2" fill="none"/>
+            <text x="94" y="20" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f54242">100Ω</text>
+            <line x1="109" y1="40" x2="130" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+            <!-- Pot symbol -->
+            <polyline points="130,40 134,28 139,52 144,28 149,52 154,28 159,40" stroke="#e8f542" stroke-width="2" fill="none"/>
+            <!-- Wiper arrow -->
+            <line x1="144" y1="52" x2="144" y2="68" stroke="#e8f542" stroke-width="1.5"/>
+            <polygon points="140,65 148,65 144,74" fill="#e8f542"/>
+            <text x="144" y="88" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#e8f542">WIPER</text>
+            <text x="144" y="22" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#e8f542">10kΩ POT</text>
+            <line x1="159" y1="40" x2="200" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+            <!-- LED -->
+            <polygon points="200,28 200,52 222,40" fill="rgba(66,200,245,0.25)" stroke="#42c8f5" stroke-width="1.5"/>
+            <line x1="222" y1="28" x2="222" y2="52" stroke="#42c8f5" stroke-width="2"/>
+            <line x1="228" y1="30" x2="238" y2="22" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/>
+            <line x1="228" y1="38" x2="238" y2="30" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/>
+            <text x="210" y="20" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#42c8f5">LED</text>
+            <line x1="222" y1="40" x2="350" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+            <line x1="350" y1="40" x2="350" y2="160" stroke="#e8e8e8" stroke-width="2"/>
+            <!-- GND -->
+            <line x1="24" y1="130" x2="24" y2="160" stroke="#888" stroke-width="2"/>
+            <line x1="24" y1="160" x2="350" y2="160" stroke="#888" stroke-width="2"/>
+            <!-- Pot bottom to GND -->
+            <line x1="159" y1="100" x2="159" y2="160" stroke="#888" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="163" y="115" font-family="Space Mono" font-size="7" fill="#666">low end</text>
+            <text x="163" y="125" font-family="Space Mono" font-size="7" fill="#666">to GND</text>
+          </svg>
+        </div>
+
+        <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:0.6rem;">
+          <div class="fact" style="border-color:var(--accent2)"><strong style="color:var(--accent2)">What changed</strong><br>Fixed resistor replaced by 100Ω (safety) + 10kΩ pot in series. The pot's high end connects to the incoming wire, wiper connects onward to the LED, low end goes to GND.</div>
+          <div class="fact" style="border-color:var(--blue)"><strong style="color:var(--blue)">Voltmeter exercise</strong><br>Clip across the LED and watch the reading change as you turn the knob. Clip across the pot and watch it change inversely. They always sum to 9V.</div>
+          <div class="fact" style="border-color:var(--accent)"><strong style="color:var(--accent)">Why the 100Ω safety resistor?</strong><br>At minimum pot resistance the LED would see almost the full 9V — too much current. The 100Ω guarantees at least some resistance is always in the circuit.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 3: BUTTON + SWITCH ── -->
+  <div id="bb-3" class="bb-step" style="display:none;">
+    <div class="card">
+      <h3 style="color:var(--blue)">Step 3 — Button, then Switch</h3>
+      <p style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;">
+        Add a momentary push button in series with the circuit. Hold it down: LED on. Release: LED off. Then swap the push button for a toggle switch — now the LED latches on or off. Same electrical function, completely different physical behaviour. This is the difference between <strong style="color:var(--text)">momentary</strong> and <strong style="color:var(--text)">latching</strong> switching.
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;">
+        <div style="flex:1;min-width:280px;">
+          <p style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.05em;">SCHEMATIC — MOMENTARY BUTTON (then swap for toggle switch)</p>
+          <svg viewBox="0 0 420 210" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;">
+            <!-- Battery -->
+            <rect x="10" y="70" width="28" height="60" rx="3" fill="#1a1a1a" stroke="#f5a623" stroke-width="1.5"/>
+            <text x="24" y="100" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f5a623">9V</text>
+            <line x1="24" y1="70" x2="24" y2="40" stroke="#f5a623" stroke-width="2"/>
+            <line x1="24" y1="40" x2="65" y2="40" stroke="#f5a623" stroke-width="2"/>
+            <!-- Momentary button -->
+            <circle cx="70" cy="40" r="3" fill="#42f57e"/>
+            <line x1="70" y1="40" x2="70" y2="28" stroke="#42f57e" stroke-width="1.5"/>
+            <line x1="60" y1="22" x2="80" y2="22" stroke="#42f57e" stroke-width="2.5"/>
+            <circle cx="90" cy="40" r="3" fill="#42f57e"/>
+            <line x1="73" y1="40" x2="87" y2="40" stroke="none"/>
+            <line x1="90" y1="40" x2="90" y2="28" stroke="#42f57e" stroke-width="1.5"/>
+            <text x="75" y="12" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#42f57e">BUTTON</text>
+            <text x="75" y="58" text-anchor="middle" font-family="Space Mono" font-size="6" fill="#666">(momentary)</text>
+            <line x1="90" y1="40" x2="120" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+            <!-- Safety resistor -->
+            <polyline points="120,40 124,28 129,52 134,28 139,52 144,28 149,40" stroke="#f54242" stroke-width="2" fill="none"/>
+            <text x="134" y="20" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f54242">100Ω</text>
+            <line x1="149" y1="40" x2="175" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+            <!-- Pot -->
+            <polyline points="175,40 179,28 184,52 189,28 194,52 199,28 204,40" stroke="#e8f542" stroke-width="2" fill="none"/>
+            <line x1="189" y1="52" x2="189" y2="65" stroke="#e8f542" stroke-width="1.5"/>
+            <polygon points="185,62 193,62 189,70" fill="#e8f542"/>
+            <text x="189" y="22" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#e8f542">10kΩ</text>
+            <line x1="204" y1="40" x2="240" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+            <!-- LED -->
+            <polygon points="240,28 240,52 262,40" fill="rgba(66,200,245,0.25)" stroke="#42c8f5" stroke-width="1.5"/>
+            <line x1="262" y1="28" x2="262" y2="52" stroke="#42c8f5" stroke-width="2"/>
+            <line x1="268" y1="30" x2="278" y2="22" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/>
+            <line x1="268" y1="38" x2="278" y2="30" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/>
+            <line x1="262" y1="40" x2="395" y2="40" stroke="#e8e8e8" stroke-width="2"/>
+            <line x1="395" y1="40" x2="395" y2="165" stroke="#e8e8e8" stroke-width="2"/>
+            <!-- GND -->
+            <line x1="24" y1="130" x2="24" y2="165" stroke="#888" stroke-width="2"/>
+            <line x1="24" y1="165" x2="395" y2="165" stroke="#888" stroke-width="2"/>
+            <line x1="189" y1="100" x2="189" y2="165" stroke="#888" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <!-- Toggle swap note -->
+            <rect x="42" y="80" width="80" height="30" rx="2" fill="rgba(245,166,35,0.08)" stroke="rgba(245,166,35,0.3)" stroke-width="1"/>
+            <text x="82" y="93" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f5a623">then swap</text>
+            <text x="82" y="103" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f5a623">for toggle</text>
+          </svg>
+        </div>
+
+        <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:0.6rem;">
+          <div class="fact" style="border-color:var(--green)"><strong style="color:var(--green)">What changed</strong><br>A push button added in series at the start of the circuit, before the resistors. The circuit only completes — and the LED only lights — when the button is pressed.</div>
+          <div class="fact" style="border-color:var(--green)"><strong style="color:var(--green)">The swap</strong><br>Physically pull out the push button and replace it with a toggle switch in the same two holes. Everything else stays identical. Now the state latches — you don't have to hold anything.</div>
+          <div class="fact" style="border-color:var(--blue)"><strong style="color:var(--blue)">Real world</strong><br>Momentary buttons are everywhere: keyboard keys, doorbells, phone buttons. Latching switches are: light switches, power switches, toggle controls. Same underlying circuit, different mechanical mechanism.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 4: LDR VOLTAGE DIVIDER ── -->
+  <div id="bb-4" class="bb-step" style="display:none;">
+    <div class="card">
+      <h3 style="color:var(--red)">Step 4 — LDR Light Sensor</h3>
+      <p style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;">
+        Replace the pot with an LDR (light dependent resistor) wired as a <strong style="color:var(--text)">voltage divider</strong> with a fixed 10kΩ resistor. In bright light the LDR's resistance drops (maybe 500Ω), so more voltage appears across the fixed resistor and less across the LDR — the LED gets more voltage and glows brighter. Cover the LDR: resistance shoots up, voltage redistributes, LED dims or goes out.<br><br>
+        This is the core principle behind almost every analogue sensor circuit — a variable resistance in a voltage divider producing a variable voltage that controls something.
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;">
+        <div style="flex:1;min-width:280px;">
+          <p style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.05em;">SCHEMATIC — VOLTAGE DIVIDER WITH LDR</p>
+          <svg viewBox="0 0 420 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;">
+            <!-- Battery -->
+            <rect x="10" y="80" width="28" height="60" rx="3" fill="#1a1a1a" stroke="#f5a623" stroke-width="1.5"/>
+            <text x="24" y="108" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f5a623">9V</text>
+            <line x1="24" y1="80" x2="24" y2="50" stroke="#f5a623" stroke-width="2"/>
+            <line x1="24" y1="50" x2="100" y2="50" stroke="#f5a623" stroke-width="2"/>
+            <!-- Toggle switch -->
+            <circle cx="108" cy="50" r="3" fill="#42f57e"/>
+            <line x1="108" y1="50" x2="115" y2="38" stroke="#42f57e" stroke-width="2"/>
+            <circle cx="122" cy="50" r="3" fill="#42f57e"/>
+            <text x="115" y="28" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#42f57e">SW</text>
+            <line x1="122" y1="50" x2="150" y2="50" stroke="#e8e8e8" stroke-width="2"/>
+            <!-- LDR -->
+            <polyline points="150,50 154,38 159,62 164,38 169,62 174,38 179,50" stroke="#f5a623" stroke-width="2" fill="none"/>
+            <!-- Light arrows into LDR -->
+            <line x1="164" y1="28" x2="156" y2="36" stroke="#e8f542" stroke-width="1.5"/>
+            <polygon points="152,38 160,38 156,32" fill="#e8f542"/>
+            <line x1="174" y1="28" x2="166" y2="36" stroke="#e8f542" stroke-width="1.5"/>
+            <polygon points="162,38 170,38 166,32" fill="#e8f542"/>
+            <text x="164" y="18" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#f5a623">LDR</text>
+            <line x1="179" y1="50" x2="200" y2="50" stroke="#e8e8e8" stroke-width="2"/>
+            <!-- Divider node -->
+            <circle cx="200" cy="50" r="4" fill="#e8f542"/>
+            <!-- Fixed 10k resistor down -->
+            <line x1="200" y1="54" x2="200" y2="78" stroke="#e8e8e8" stroke-width="2"/>
+            <polyline points="200,78 188,83 212,89 188,95 212,101 188,107 200,112" stroke="#f54242" stroke-width="2" fill="none"/>
+            <text x="220" y="98" font-family="Space Mono" font-size="7" fill="#f54242">10kΩ</text>
+            <line x1="200" y1="112" x2="200" y2="180" stroke="#888" stroke-width="2"/>
+            <!-- Voltmeter across fixed resistor -->
+            <rect x="228" y="78" width="55" height="22" rx="2" fill="rgba(232,245,66,0.08)" stroke="#e8f542" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="255" y="93" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#e8f542">V: varies</text>
+            <text x="255" y="74" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#666">voltmeter</text>
+            <!-- Node to LED -->
+            <line x1="200" y1="50" x2="290" y2="50" stroke="#42c8f5" stroke-width="2"/>
+            <!-- 100Ω safety -->
+            <polyline points="290,50 294,38 299,62 304,38 309,62 314,38 319,50" stroke="#f54242" stroke-width="2" fill="none"/>
+            <text x="304" y="28" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#f54242">100Ω</text>
+            <line x1="319" y1="50" x2="340" y2="50" stroke="#42c8f5" stroke-width="2"/>
+            <!-- LED -->
+            <polygon points="340,38 340,62 362,50" fill="rgba(66,200,245,0.25)" stroke="#42c8f5" stroke-width="1.5"/>
+            <line x1="362" y1="38" x2="362" y2="62" stroke="#42c8f5" stroke-width="2"/>
+            <line x1="368" y1="40" x2="378" y2="32" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/>
+            <line x1="368" y1="48" x2="378" y2="40" stroke="#42c8f5" stroke-width="1" stroke-dasharray="2,2"/>
+            <line x1="362" y1="50" x2="400" y2="50" stroke="#42c8f5" stroke-width="2"/>
+            <line x1="400" y1="50" x2="400" y2="180" stroke="#888" stroke-width="2"/>
+            <!-- GND -->
+            <line x1="24" y1="140" x2="24" y2="180" stroke="#888" stroke-width="2"/>
+            <line x1="24" y1="180" x2="400" y2="180" stroke="#888" stroke-width="2"/>
+            <!-- Bright/dark labels -->
+            <text x="164" y="205" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#888">bright light → low R → more V at node → LED brighter</text>
+            <text x="164" y="218" text-anchor="middle" font-family="Space Mono" font-size="7" fill="#888">cover LDR → high R → less V at node → LED dimmer</text>
+          </svg>
+        </div>
+
+        <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:0.6rem;">
+          <div class="fact" style="border-color:var(--accent)"><strong style="color:var(--accent)">What changed</strong><br>The pot is replaced by two components: an LDR (top of divider, from +9V) and a fixed 10kΩ resistor (bottom of divider, to GND). The junction between them feeds the LED circuit. The toggle switch from step 3 stays in.</div>
+          <div class="fact" style="border-color:var(--accent2)"><strong style="color:var(--accent2)">Voltage divider explained</strong><br>Two resistors in series from +V to GND. The voltage at the midpoint depends on the ratio of the two resistances. If both are equal, midpoint = half supply. If LDR resistance drops (bright light), midpoint voltage rises.</div>
+          <div class="fact" style="border-color:var(--blue)"><strong style="color:var(--blue)">Voltmeter exercise</strong><br>Clip across the fixed 10kΩ resistor — this is your signal voltage. Cover the LDR with your thumb and watch the reading drop in real time. Uncover it and watch it rise. This is a sensor producing a voltage.</div>
+          <div class="fact" style="border-color:var(--muted)"><strong style="color:var(--text)">QRD1114 connection</strong><br>The QRD1114 proximity sensor works identically — it's just a different variable resistance responding to reflected IR light instead of ambient light. Same circuit, same principle, different physical stimulus.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bb-step { animation: fadeIn 0.25s ease; }
+</style>
+
+<script>
+function bbStep(n) {
+  [1,2,3,4].forEach(i => {
+    document.getElementById('bb-' + i).style.display = i === n ? 'block' : 'none';
+    const tab = document.getElementById('bb-tab-' + i);
+    if (tab) tab.classList.toggle('active', i === n);
+  });
+}
+</script>
+
+</body>
+</html>
